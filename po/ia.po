@@ -3,15 +3,15 @@
 # This file is distributed under the same license as the PACKAGE package.
 # 
 # Translators:
-# giogio <g.sora@tiscali.it>, 2020
+# giogio <g.sora@tiscali.it>, 2020,2026
 msgid ""
 msgstr ""
 "Project-Id-Version: Salix\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2022-04-27 20:21+0300\n"
 "PO-Revision-Date: 2011-02-17 11:03+0000\n"
-"Last-Translator: giogio <g.sora@tiscali.it>, 2020\n"
-"Language-Team: Interlingua (http://www.transifex.com/gapan/salix/language/ia/)\n"
+"Last-Translator: giogio <g.sora@tiscali.it>, 2020,2026\n"
+"Language-Team: Interlingua (http://app.transifex.com/gapan/salix/language/ia/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -28,7 +28,7 @@ msgstr "_File"
 
 #: src/gtkman.ui:67
 msgid "New"
-msgstr ""
+msgstr "Nove"
 
 #: src/gtkman.ui:78 src/gtkman.ui:212
 msgid "Index"
@@ -36,7 +36,7 @@ msgstr "Indice"
 
 #: src/gtkman.ui:94
 msgid "Quit"
-msgstr ""
+msgstr "Quitar"
 
 #: src/gtkman.ui:108
 msgid "_Edit"
@@ -52,15 +52,15 @@ msgstr "_Cerca"
 
 #: src/gtkman.ui:141 src/gtkman.ui:1088 src/gtkman.ui:1125
 msgid "Find"
-msgstr ""
+msgstr "Trova"
 
 #: src/gtkman.ui:152
 msgid "Find Next"
-msgstr ""
+msgstr "Trova proxime"
 
 #: src/gtkman.ui:163
 msgid "Find Previous"
-msgstr ""
+msgstr "Trova previe"
 
 #: src/gtkman.ui:177
 msgid "_Help"
@@ -68,7 +68,7 @@ msgstr "_Adjuta"
 
 #: src/gtkman.ui:187
 msgid "About"
-msgstr ""
+msgstr "A proposito"
 
 #: src/gtkman.ui:244
 msgid "Manual page:"
@@ -84,7 +84,7 @@ msgstr "Creante indice de pagina manual..."
 
 #: src/gtkman.ui:381 gtkman.desktop.in.h:2
 msgid "A simple GTK+3 manual page viewer"
-msgstr ""
+msgstr "Un simple visor de pagina de manual de GTK+3"
 
 #: src/gtkman.ui:1059
 msgid "translator-credits"
@@ -92,11 +92,11 @@ msgstr "traductor-creditos"
 
 #: src/gtkman.ui:1111 src/gtkman.ui:1268
 msgid "Cancel"
-msgstr ""
+msgstr "Cancellar"
 
 #: src/gtkman.ui:1162
 msgid "Find what:"
-msgstr ""
+msgstr "Trova que:"
 
 #: src/gtkman.ui:1212
 msgid "Match case"
@@ -116,11 +116,11 @@ msgstr "Largessa de Manpage (in characteres):"
 
 #: src/gtkman:104
 msgid "ERROR: Couldn't build index."
-msgstr ""
+msgstr "ERROR: non poteva construer indice."
 
 #: src/gtkman:116
 msgid "ERROR: man command not found."
-msgstr ""
+msgstr "ERROR: commando non trovate"
 
 #: src/gtkman:167
 #, python-format
@@ -181,4 +181,4 @@ msgstr "Instrumentos de administration de systema e demones (8)"
 
 #: gtkman.desktop.in.h:1
 msgid "GTKMan Manual Page Viewer"
-msgstr ""
+msgstr "GTKMAn Visor de pagina de manual "

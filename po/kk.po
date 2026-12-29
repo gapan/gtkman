@@ -10,7 +10,7 @@ msgstr ""
 "POT-Creation-Date: 2022-04-27 20:21+0300\n"
 "PO-Revision-Date: 2011-02-17 11:03+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: Kazakh (http://www.transifex.com/gapan/salix/language/kk/)\n"
+"Language-Team: Kazakh (http://app.transifex.com/gapan/salix/language/kk/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -35,7 +35,7 @@ msgstr ""
 
 #: src/gtkman.ui:94
 msgid "Quit"
-msgstr ""
+msgstr "Шығу"
 
 #: src/gtkman.ui:108
 msgid "_Edit"

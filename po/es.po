@@ -3,7 +3,7 @@
 # This file is distributed under the same license as the PACKAGE package.
 # 
 # Translators:
-# Alejandro Simón <alejandrosimon@gmx.com>, 2015,2022
+# Alejandro Simón <alejandrosimon@disroot.org>, 2015,2022
 # bb21c722adad611b63dfb48ec99e8350_f97f8ad <d530bc03295e5d0f8a4e05b63e738a76_2025>, 2011
 # seacat <seacat.linux@gmail.com>, 2011, 2012
 # seacat <seacat.linux@gmail.com>, 2011
@@ -13,13 +13,13 @@ msgstr ""
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2022-04-27 20:21+0300\n"
 "PO-Revision-Date: 2011-02-17 11:03+0000\n"
-"Last-Translator: Alejandro Simón <alejandrosimon@gmx.com>, 2015,2022\n"
-"Language-Team: Spanish (http://www.transifex.com/gapan/salix/language/es/)\n"
+"Last-Translator: Alejandro Simón <alejandrosimon@disroot.org>, 2015,2022\n"
+"Language-Team: Spanish (http://app.transifex.com/gapan/salix/language/es/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Language: es\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Plural-Forms: nplurals=3; plural=n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
 
 #: src/gtkman.ui:39
 msgid "Manual page viewer"

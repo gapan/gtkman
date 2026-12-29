@@ -12,12 +12,12 @@ msgstr ""
 "POT-Creation-Date: 2022-04-27 20:21+0300\n"
 "PO-Revision-Date: 2011-02-17 11:03+0000\n"
 "Last-Translator: seacat <seacat.linux@gmail.com>, 2011, 2012\n"
-"Language-Team: Spanish (Argentina) (http://www.transifex.com/gapan/salix/language/es_AR/)\n"
+"Language-Team: Spanish (Argentina) (http://app.transifex.com/gapan/salix/language/es_AR/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Language: es_AR\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Plural-Forms: nplurals=3; plural=n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
 
 #: src/gtkman.ui:39
 msgid "Manual page viewer"
@@ -37,7 +37,7 @@ msgstr "Indice"
 
 #: src/gtkman.ui:94
 msgid "Quit"
-msgstr ""
+msgstr "Salir"
 
 #: src/gtkman.ui:108
 msgid "_Edit"
@@ -93,7 +93,7 @@ msgstr "Fernando Velo"
 
 #: src/gtkman.ui:1111 src/gtkman.ui:1268
 msgid "Cancel"
-msgstr ""
+msgstr "Cancelar"
 
 #: src/gtkman.ui:1162
 msgid "Find what:"

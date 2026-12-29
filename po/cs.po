@@ -10,7 +10,7 @@ msgstr ""
 "POT-Creation-Date: 2022-04-27 20:21+0300\n"
 "PO-Revision-Date: 2011-02-17 11:03+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: Czech (http://www.transifex.com/gapan/salix/language/cs/)\n"
+"Language-Team: Czech (http://app.transifex.com/gapan/salix/language/cs/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -35,7 +35,7 @@ msgstr "Rejstřík"
 
 #: src/gtkman.ui:94
 msgid "Quit"
-msgstr ""
+msgstr "Ukončit"
 
 #: src/gtkman.ui:108
 msgid "_Edit"
@@ -91,7 +91,7 @@ msgstr "informace o překladu"
 
 #: src/gtkman.ui:1111 src/gtkman.ui:1268
 msgid "Cancel"
-msgstr ""
+msgstr "Zrušit"
 
 #: src/gtkman.ui:1162
 msgid "Find what:"

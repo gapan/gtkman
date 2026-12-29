@@ -11,7 +11,7 @@ msgstr ""
 "POT-Creation-Date: 2022-04-27 20:21+0300\n"
 "PO-Revision-Date: 2011-02-17 11:03+0000\n"
 "Last-Translator: Gatis Kalniņš <>, 2014\n"
-"Language-Team: Latvian (Latvia) (http://www.transifex.com/gapan/salix/language/lv_LV/)\n"
+"Language-Team: Latvian (Latvia) (http://app.transifex.com/gapan/salix/language/lv_LV/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -36,7 +36,7 @@ msgstr "Struktūra"
 
 #: src/gtkman.ui:94
 msgid "Quit"
-msgstr ""
+msgstr "Iziet"
 
 #: src/gtkman.ui:108
 msgid "_Edit"
@@ -92,7 +92,7 @@ msgstr "tulks"
 
 #: src/gtkman.ui:1111 src/gtkman.ui:1268
 msgid "Cancel"
-msgstr ""
+msgstr "Atcelt"
 
 #: src/gtkman.ui:1162
 msgid "Find what:"

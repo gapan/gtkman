@@ -12,7 +12,7 @@ msgstr ""
 "POT-Creation-Date: 2022-04-27 20:21+0300\n"
 "PO-Revision-Date: 2011-02-17 11:03+0000\n"
 "Last-Translator: scootergrisen, 2017\n"
-"Language-Team: Danish (http://www.transifex.com/gapan/salix/language/da/)\n"
+"Language-Team: Danish (http://app.transifex.com/gapan/salix/language/da/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -37,7 +37,7 @@ msgstr "Index"
 
 #: src/gtkman.ui:94
 msgid "Quit"
-msgstr ""
+msgstr "Afslut"
 
 #: src/gtkman.ui:108
 msgid "_Edit"
@@ -93,7 +93,7 @@ msgstr "Kris Thomsen\n\nDansk-gruppen <dansk@dansk-gruppen.dk>\nMere info: http:
 
 #: src/gtkman.ui:1111 src/gtkman.ui:1268
 msgid "Cancel"
-msgstr ""
+msgstr "Annullér"
 
 #: src/gtkman.ui:1162
 msgid "Find what:"

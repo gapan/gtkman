@@ -15,7 +15,7 @@ msgstr ""
 "POT-Creation-Date: 2022-04-27 20:21+0300\n"
 "PO-Revision-Date: 2011-02-17 11:03+0000\n"
 "Last-Translator: Muha Aliss <muhaaliss@gmail.com>, 2021\n"
-"Language-Team: Turkish (http://www.transifex.com/gapan/salix/language/tr/)\n"
+"Language-Team: Turkish (http://app.transifex.com/gapan/salix/language/tr/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -40,7 +40,7 @@ msgstr "Dizin"
 
 #: src/gtkman.ui:94
 msgid "Quit"
-msgstr ""
+msgstr "Çık"
 
 #: src/gtkman.ui:108
 msgid "_Edit"

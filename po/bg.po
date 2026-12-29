@@ -3,7 +3,7 @@
 # This file is distributed under the same license as the PACKAGE package.
 # 
 # Translators:
-# Georgi Georgiev (Жоро) <g.georgiev.shumen@gmail.com>, 2015
+# Georgi Georgiev (RacerBG) <g.georgiev.shumen@gmail.com>, 2015
 # Tony Ivanov <duskull88@fastmail.fm>, 2015
 msgid ""
 msgstr ""
@@ -11,8 +11,8 @@ msgstr ""
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2022-04-27 20:21+0300\n"
 "PO-Revision-Date: 2011-02-17 11:03+0000\n"
-"Last-Translator: Georgi Georgiev (Жоро) <g.georgiev.shumen@gmail.com>, 2015\n"
-"Language-Team: Bulgarian (http://www.transifex.com/gapan/salix/language/bg/)\n"
+"Last-Translator: Georgi Georgiev (RacerBG) <g.georgiev.shumen@gmail.com>, 2015\n"
+"Language-Team: Bulgarian (http://app.transifex.com/gapan/salix/language/bg/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -37,7 +37,7 @@ msgstr "Индекс"
 
 #: src/gtkman.ui:94
 msgid "Quit"
-msgstr ""
+msgstr "Изход"
 
 #: src/gtkman.ui:108
 msgid "_Edit"
@@ -93,7 +93,7 @@ msgstr "преводач-благодарности"
 
 #: src/gtkman.ui:1111 src/gtkman.ui:1268
 msgid "Cancel"
-msgstr ""
+msgstr "Отказ"
 
 #: src/gtkman.ui:1162
 msgid "Find what:"

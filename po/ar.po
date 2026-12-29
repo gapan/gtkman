@@ -11,7 +11,7 @@ msgstr ""
 "POT-Creation-Date: 2022-04-27 20:21+0300\n"
 "PO-Revision-Date: 2011-02-17 11:03+0000\n"
 "Last-Translator: محمد الحرقان <malham1@gmail.com>, 2012\n"
-"Language-Team: Arabic (http://www.transifex.com/gapan/salix/language/ar/)\n"
+"Language-Team: Arabic (http://app.transifex.com/gapan/salix/language/ar/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -36,7 +36,7 @@ msgstr "الفهرس"
 
 #: src/gtkman.ui:94
 msgid "Quit"
-msgstr ""
+msgstr "خروج"
 
 #: src/gtkman.ui:108
 msgid "_Edit"
@@ -92,7 +92,7 @@ msgstr "محمد الحرقان mohammad alhargan"
 
 #: src/gtkman.ui:1111 src/gtkman.ui:1268
 msgid "Cancel"
-msgstr ""
+msgstr "إلغاء"
 
 #: src/gtkman.ui:1162
 msgid "Find what:"

@@ -12,12 +12,12 @@ msgstr ""
 "POT-Creation-Date: 2022-04-27 20:21+0300\n"
 "PO-Revision-Date: 2011-02-17 11:03+0000\n"
 "Last-Translator: gk <genghiskhan@gmx.ca>, 2013,2015\n"
-"Language-Team: Hebrew (http://www.transifex.com/gapan/salix/language/he/)\n"
+"Language-Team: Hebrew (http://app.transifex.com/gapan/salix/language/he/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Language: he\n"
-"Plural-Forms: nplurals=4; plural=(n == 1 && n % 1 == 0) ? 0 : (n == 2 && n % 1 == 0) ? 1: (n % 10 == 0 && n % 1 == 0 && n > 10) ? 2 : 3;\n"
+"Plural-Forms: nplurals=3; plural=(n == 1 && n % 1 == 0) ? 0 : (n == 2 && n % 1 == 0) ? 1: 2;\n"
 
 #: src/gtkman.ui:39
 msgid "Manual page viewer"
@@ -37,7 +37,7 @@ msgstr "אינדקס"
 
 #: src/gtkman.ui:94
 msgid "Quit"
-msgstr ""
+msgstr "יציאה"
 
 #: src/gtkman.ui:108
 msgid "_Edit"
@@ -93,7 +93,7 @@ msgstr "Rahut Contributors:\n  Isratine Citizen <genghiskhan@gmx.ca>"
 
 #: src/gtkman.ui:1111 src/gtkman.ui:1268
 msgid "Cancel"
-msgstr ""
+msgstr "ביטול"
 
 #: src/gtkman.ui:1162
 msgid "Find what:"
