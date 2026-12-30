@@ -41,6 +41,34 @@ def threaded(f):
     return wrapper
 
 
+def display_help():
+    print(_('USAGE:'), os.path.basename(sys.argv[0]),
+            _('[OPTIONS] [[section] manpage]'))
+    print()
+    print(_('OPTIONS:'))
+    print('   -h, --help        ', _('this help message'))
+
+
+def parse_args(argv):
+    """Return the requested section and man page. The man page is None if
+    none was requested."""
+    if len(argv) > 2:
+        display_help()
+        sys.exit(2)
+    elif len(argv) == 2:
+        try:
+            return int(argv[0]), argv[1]
+        except ValueError:
+            display_help()
+            sys.exit(2)
+    elif len(argv) == 1:
+        if argv[0] == '--help' or argv[0] == '-h':
+            display_help()
+            sys.exit(0)
+        return 0, argv[0]
+    return 0, None
+
+
 class GTKMan:
     config = configparser.RawConfigParser()
     config_file = os.path.expanduser('~/.config/gtkman')
@@ -214,13 +242,6 @@ class GTKMan:
         with open(self.config_file, 'w') as configfile:
             self.config.write(configfile)
         Gtk.main_quit()
-
-    def display_help(self):
-        print(_('USAGE:'), os.path.basename(sys.argv[0]),
-                _('[OPTIONS] [[section] manpage]'))
-        print()
-        print(_('OPTIONS:'))
-        print('   -h, --help        ', _('this help message'))
 
     @threaded
     def on_menuitem_new_activate(self, wdiget):
@@ -455,33 +476,12 @@ class GTKMan:
         self.dialog_prefs.hide()
         return True
 
-    def parse_args(self, argv):
-        if len(argv) > 2:
-            self.display_help()
-            sys.exit(2)
-        elif len(argv) == 2:
-            try:
-                section = int(argv[0])
-                searchstr = argv[1]
-                manpage = self.manpage_stripchars(searchstr)
-                output = self.manpage(section, manpage)
-                self.combobox_section.set_active(section)
-                self.textbuffer_set_mono_text(output)
-                self.entry_search.set_text(manpage)
-            except ValueError:
-                self.display_help()
-                sys.exit(2)
-        elif len(argv) == 1:
-            if argv[0] == '--help' or argv[0] == '-h':
-                self.display_help()
-                sys.exit(0)
-            else:
-                searchstr = argv[0]
-                manpage = self.manpage_stripchars(searchstr)
-                section = 0
-                output = self.manpage(section, manpage)
-                self.textbuffer_set_mono_text(output)
-                self.entry_search.set_text(manpage)
+    def open_page(self, section, searchstr):
+        manpage = self.manpage_stripchars(searchstr)
+        output = self.manpage(section, manpage)
+        self.combobox_section.set_active(section)
+        self.textbuffer_set_mono_text(output)
+        self.entry_search.set_text(manpage)
 
     def __init__(self):
         builder = Gtk.Builder()
@@ -597,7 +597,10 @@ class GTKMan:
         self.manpagelists()
 
 if __name__ == "__main__":
+    # Parse arguments first, so that --help works without a display
+    section, page = parse_args(sys.argv[1:])
     app = GTKMan()
-    app.parse_args(sys.argv[1:])
+    if page is not None:
+        app.open_page(section, page)
     app.window.show()
     Gtk.main()
