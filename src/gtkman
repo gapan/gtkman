@@ -230,17 +230,23 @@ class GTKMan:
     def on_gtkman_configure_event(self, widget, data=None):
         self.win_width, self.win_height = self.window.get_size()
 
+    def save_config(self):
+        # Failing to save should never prevent quitting or closing a dialog
+        try:
+            os.makedirs(os.path.dirname(self.config_file), exist_ok=True)
+            with open(self.config_file, 'w') as configfile:
+                self.config.write(configfile)
+        except OSError as e:
+            print(e, file=sys.stderr)
+
     def gtk_main_quit(self, widget, data=None):
-        if not os.path.isdir(os.path.expanduser('~/.config')):
-            os.mkdir(os.path.expanduser('~/.config'))
         try:
             self.config.add_section('Window')
         except configparser.DuplicateSectionError:
             pass
         self.config.set('Window', 'width', self.win_width)
         self.config.set('Window', 'height', self.win_height)
-        with open(self.config_file, 'w') as configfile:
-            self.config.write(configfile)
+        self.save_config()
         Gtk.main_quit()
 
     @threaded
@@ -457,15 +463,12 @@ class GTKMan:
     def on_button_prefs_ok_clicked(self, widget):
         man_width = int(self.spinbutton_width.get_value())
         os.environ['MANWIDTH'] = str(man_width)
-        if not os.path.isdir(os.path.expanduser('~/.config')):
-            os.mkdir(os.path.expanduser('~/.config'))
         try:
             self.config.add_section('man')
         except configparser.DuplicateSectionError:
             pass
         self.config.set('man', 'width', man_width)
-        with open(self.config_file, 'w') as configfile:
-            self.config.write(configfile)
+        self.save_config()
         self.dialog_prefs.hide()
         self.manpage_show()
 
