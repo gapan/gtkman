@@ -117,8 +117,8 @@ msgid "Section:"
 msgstr "Avsnitt:"
 
 #: src/gtkman:503 src/gtkman:549
-msgid "System administration tools and deamons (8)"
-msgstr "Verktyg för systemadministration och deamons (8)"
+msgid "System administration tools and daemons (8)"
+msgstr "Verktyg för systemadministration och daemons (8)"
 
 #: src/gtkman:495 src/gtkman:540
 msgid "System calls (2)"

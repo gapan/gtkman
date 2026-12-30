@@ -177,7 +177,7 @@ msgid "Miscellanea (7)"
 msgstr "Blandet (7)"
 
 #: src/gtkman:510 src/gtkman:556
-msgid "System administration tools and deamons (8)"
+msgid "System administration tools and daemons (8)"
 msgstr "Værktøj til systemadministration og dæmoner (8)"
 
 #: gtkman.desktop.in.h:1

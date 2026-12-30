@@ -175,7 +175,7 @@ msgid "Miscellanea (7)"
 msgstr ""
 
 #: src/gtkman:510 src/gtkman:556
-msgid "System administration tools and deamons (8)"
+msgid "System administration tools and daemons (8)"
 msgstr ""
 
 #: gtkman.desktop.in.h:1
