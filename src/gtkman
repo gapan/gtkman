@@ -46,6 +46,7 @@ class GTKMan:
     config_file = os.path.expanduser('~/.config/gtkman')
     win_height = 0
     win_width = 0
+    find_text = ''
 
     @threaded
     def manpagelists(self):
@@ -245,9 +246,8 @@ class GTKMan:
         cur_pos = self.textbuffer_manpage.get_property("cursor-position")
         sel_end_iter = self.textbuffer_manpage.get_iter_at_mark(
             self.textbuffer_manpage.get_insert())
-        sel_end_iter.forward_chars(len(self.entry_find.get_text()))
-        text = self.textbuffer_manpage.get_text(
-            sel_start_iter, sel_end_iter, False)
+        text = self.find_text
+        sel_end_iter.forward_chars(len(text))
         sel_start_iter.forward_char()
         sel_end_iter.forward_char()
         count = cur_pos
@@ -284,11 +284,13 @@ class GTKMan:
             return False
         sel_end_iter = self.textbuffer_manpage.get_iter_at_mark(
             self.textbuffer_manpage.get_insert())
-        sel_end_iter.forward_chars(len(self.entry_find.get_text()))
-        text = self.textbuffer_manpage.get_text(
-            sel_start_iter, sel_end_iter, False)
+        text = self.find_text
+        sel_end_iter.forward_chars(len(text))
         sel_start_iter.backward_char()
-        sel_end_iter.backward_char()
+        # Always derive the end from the start, as it can't go past the end of
+        # the text when the cursor is close to it
+        sel_end_iter = sel_start_iter.copy()
+        sel_end_iter.forward_chars(len(text))
         count = cur_pos
         found = False
         match_case = self.switch_matchcase.get_active()
@@ -309,7 +311,8 @@ class GTKMan:
                 found = True
             else:
                 sel_start_iter.backward_char()
-                sel_end_iter.backward_char()
+                sel_end_iter = sel_start_iter.copy()
+                sel_end_iter.forward_chars(len(text))
                 count -= 1
                 if count == 0:
                     return False
@@ -322,6 +325,8 @@ class GTKMan:
         self.menuitem_findprev.set_sensitive(False)
         self.dialog_find.hide()
         text = self.entry_find.get_text()
+        # Used by find next/previous
+        self.find_text = text
         length = len(text)
         start_iter = self.textbuffer_manpage.get_start_iter()
         end_iter = self.textbuffer_manpage.get_end_iter()
