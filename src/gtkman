@@ -272,7 +272,9 @@ class GTKMan:
 
     @threaded
     def on_menuitem_new_activate(self, wdiget):
-        subprocess.Popen(['gtkman'], shell=False)
+        # Run this same script, which may not be the one in PATH
+        subprocess.Popen([sys.executable, os.path.abspath(__file__)],
+                         shell=False)
 
     def on_menuitem_prefs_activate(self, widget):
         try:
