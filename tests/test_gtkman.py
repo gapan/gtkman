@@ -97,6 +97,9 @@ class GTKManTestCase(unittest.TestCase):
         return app
 
     def destroy_app(self, app):
+        # Run anything that still needs the window
+        while Gtk.events_pending():
+            Gtk.main_iteration()
         with mock.patch.object(Gtk, 'main_quit'):
             app.window.destroy()
 
@@ -423,6 +426,165 @@ printf '\\303\\251 \\033[1mbold\\033[0m \\033[4mline\\033[0m'
         self.assertEqual(tagged('Mono'), '\xe9 bold line')
         self.assertEqual(tagged('Bold'), 'bold')
         self.assertEqual(tagged('Underline'), 'line')
+
+
+class ReferencesTest(unittest.TestCase):
+
+    def find(self, text, *pages):
+        return [(text[start:end], section, page) for start, end, section, page
+                in gtkman.find_references(
+                    text, lambda section, page: (section, page) in pages)]
+
+    def test_existing_pages(self):
+        self.assertEqual(
+            self.find('LS(1) see ls(1), (printf(3)) or foo(1), f(x), ls (1)',
+                      (1, 'ls'), (3, 'printf')),
+            [('ls(1)', 1, 'ls'), ('printf(3)', 3, 'printf')])
+
+    def test_names(self):
+        for text, section, page in (
+                ('git-log(1)', 1, 'git-log'),
+                ('git\u2010log(1)', 1, 'git-log'),
+                ('File::Spec(3pm)', 3, 'File::Spec'),
+                ('array(n)', gtkman.SECTION_N, 'array'),
+                ('g++(1)', 1, 'g++'),
+                ('ld.so(8)', 8, 'ld.so')):
+            with self.subTest(text=text):
+                self.assertEqual(self.find('a %s.' % text, (section, page)),
+                                 [(text, section, page)])
+
+    def test_part_of_name_is_not_a_reference(self):
+        self.assertEqual(self.find('foo-ls(1) x.ls(1)', (1, 'ls')), [])
+
+    def test_hyphenated(self):
+        text = 'see wcr\u2010\n     tomb(3)'
+        self.assertEqual(
+            self.find(text, (3, 'wcrtomb')),
+            [('wcr\u2010', 3, 'wcrtomb'), ('tomb(3)', 3, 'wcrtomb')])
+        self.assertEqual(
+            self.find('see git-\n  log(1)', (1, 'git-log')),
+            [('git-', 1, 'git-log'), ('log(1)', 1, 'git-log')])
+        self.assertEqual(
+            self.find('well-\n  ls(1)', (1, 'ls')), [('ls(1)', 1, 'ls')])
+
+
+class NavigationTest(GTKManTestCase):
+
+    def setUp(self):
+        super().setUp()
+        self.app = self.create_app()
+        self.app.page_names = [set() for i in range(10)]
+        self.app.page_names[0] = {'ls', 'cp'}
+        self.app.window.show()
+
+    def add_pages(self, content):
+        self.add_command('man', FAKE_MAN + content)
+
+    def click(self, offset, button=1):
+        view = self.app.textview_manpage
+        while Gtk.events_pending():
+            Gtk.main_iteration()
+        rect = view.get_iter_location(
+            self.app.textbuffer_manpage.get_iter_at_offset(offset))
+        x, y = view.buffer_to_window_coords(
+            Gtk.TextWindowType.TEXT, rect.x + rect.width // 2,
+            rect.y + rect.height // 2)
+        event = mock.Mock(x=x, y=y, button=button)
+        self.app.on_textview_manpage_motion_notify_event(view, event)
+        self.app.on_textview_manpage_button_release_event(view, event)
+
+    def current(self):
+        return (self.app.combobox_section.get_active(),
+                self.app.entry_search.get_text())
+
+    def buttons(self):
+        return (self.app.toolbutton_back.get_sensitive(),
+                self.app.toolbutton_forward.get_sensitive())
+
+    def test_click(self):
+        self.add_pages('echo "see cp(1) or mv(1)"\n')
+        self.app.open_page(1, 'ls')
+        text = self.text(self.app)
+        # Not links
+        self.click(text.index('see'))
+        self.click(text.index('mv(1)'))
+        self.click(text.index('cp(1)'), button=3)
+        self.assertEqual(self.current(), (1, 'ls'))
+        # Selecting text doesn't follow links
+        textbuffer = self.app.textbuffer_manpage
+        textbuffer.select_range(*textbuffer.get_bounds())
+        self.click(text.index('cp(1)'))
+        self.assertEqual(self.current(), (1, 'ls'))
+        textbuffer.place_cursor(textbuffer.get_start_iter())
+        self.click(text.index('cp(1)'))
+        self.assertEqual(self.current(), (1, 'cp'))
+
+    def test_links_are_added_when_index_is_ready(self):
+        mandir = os.path.join(self.tmp, 'pages')
+        os.makedirs(os.path.join(mandir, 'man1'))
+        open(os.path.join(mandir, 'man1', 'cp.1'), 'w').close()
+        os.environ['FAKE_MANPATH'] = mandir
+        self.add_pages('echo "see cp(1)"\n')
+        app = self.create_app(index=True)
+        app.open_page(1, 'ls')
+        self.wait_for(lambda: app.links)
+        self.assertEqual(app.links[0][2:], (1, 'cp'))
+
+    def test_back_and_forward(self):
+        app = self.app
+        self.assertEqual(self.buttons(), (False, False))
+        app.on_toolbutton_back_clicked(None)
+        app.on_toolbutton_forward_clicked(None)
+        for page in ('a', 'b', 'c'):
+            app.open_page(1, page)
+        self.assertEqual(self.buttons(), (True, False))
+        app.toolbutton_back.emit('clicked')
+        self.assertEqual(self.current(), (1, 'b'))
+        self.assertEqual(self.text(app), 'page: -- 1 b\n')
+        self.assertEqual(self.buttons(), (True, True))
+        app.toolbutton_back.emit('clicked')
+        self.assertEqual(self.current(), (1, 'a'))
+        self.assertEqual(self.buttons(), (False, True))
+        app.toolbutton_forward.emit('clicked')
+        self.assertEqual(self.current(), (1, 'b'))
+        # Opening another page drops the ones after the current
+        app.open_page(3, 'd')
+        self.assertEqual(self.buttons(), (True, False))
+        app.toolbutton_back.emit('clicked')
+        self.assertEqual(self.current(), (1, 'b'))
+
+    def test_same_page_is_added_once(self):
+        self.app.open_page(1, 'ls')
+        self.app.entry_search.activate()
+        self.assertEqual(self.buttons(), (False, False))
+        self.app.combobox_section.set_active(2)
+        self.app.toolbutton_back.emit('clicked')
+        self.assertEqual(self.current(), (1, 'ls'))
+
+    def test_scroll_position(self):
+        self.add_pages('seq 1000\n')
+        app = self.app
+        app.open_page(1, 'a')
+        position = self.text(app).index('\n500\n') + 1
+        self.scroll(position)
+        app.open_page(1, 'b')
+        self.scroll()
+        self.assertEqual(app.get_scroll_position(), 0)
+        app.toolbutton_back.emit('clicked')
+        self.scroll()
+        self.assertEqual(app.get_scroll_position(), position)
+        # Without waiting for the page to be scrolled
+        app.toolbutton_forward.emit('clicked')
+        app.toolbutton_back.emit('clicked')
+        app.toolbutton_forward.emit('clicked')
+        app.toolbutton_back.emit('clicked')
+        self.scroll()
+        self.assertEqual(app.get_scroll_position(), position)
+
+    def scroll(self, position=None):
+        if position is not None:
+            self.app.set_scroll_position(position)
+        self.wait_for(lambda: self.app.pending_scroll is None)
 
 
 class FindTest(GTKManTestCase):

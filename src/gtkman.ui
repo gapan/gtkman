@@ -205,6 +205,38 @@
             <property name="can-focus">False</property>
             <property name="show-arrow">False</property>
             <child>
+              <object class="GtkToolButton" id="toolbutton_back">
+                <property name="visible">True</property>
+                <property name="sensitive">False</property>
+                <property name="can-focus">False</property>
+                <property name="tooltip-text" translatable="yes">Back</property>
+                <property name="label" translatable="yes">Back</property>
+                <property name="icon-name">go-previous-symbolic</property>
+                <signal name="clicked" handler="on_toolbutton_back_clicked" swapped="no"/>
+                <accelerator key="Left" signal="clicked" modifiers="GDK_MOD1_MASK"/>
+              </object>
+              <packing>
+                <property name="expand">False</property>
+                <property name="homogeneous">False</property>
+              </packing>
+            </child>
+            <child>
+              <object class="GtkToolButton" id="toolbutton_forward">
+                <property name="visible">True</property>
+                <property name="sensitive">False</property>
+                <property name="can-focus">False</property>
+                <property name="tooltip-text" translatable="yes">Forward</property>
+                <property name="label" translatable="yes">Forward</property>
+                <property name="icon-name">go-next-symbolic</property>
+                <signal name="clicked" handler="on_toolbutton_forward_clicked" swapped="no"/>
+                <accelerator key="Right" signal="clicked" modifiers="GDK_MOD1_MASK"/>
+              </object>
+              <packing>
+                <property name="expand">False</property>
+                <property name="homogeneous">False</property>
+              </packing>
+            </child>
+            <child>
               <object class="GtkToolButton" id="toolbutton_index">
                 <property name="visible">True</property>
                 <property name="sensitive">False</property>
@@ -330,6 +362,8 @@
                 <property name="right-margin">10</property>
                 <property name="cursor-visible">False</property>
                 <property name="buffer">textbuffer_manpage</property>
+                <signal name="button-release-event" handler="on_textview_manpage_button_release_event" swapped="no"/>
+                <signal name="motion-notify-event" handler="on_textview_manpage_motion_notify_event" swapped="no"/>
               </object>
             </child>
           </object>

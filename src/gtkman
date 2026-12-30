@@ -127,6 +127,45 @@ def parse_formatting(output):
     return ''.join(parts), spans
 
 
+# References to other man pages, such as "printf(3)". Names can include
+# hyphens, which man may show as different characters. Long names may also be
+# hyphenated and continue in the next line.
+REFERENCE = re.compile(
+    r'(?<![\w.:+@\u2010\u2212-])'
+    r'(?:(?P<start>\w[\w.:+@\u2010\u2212-]*[\u2010-])\n[ \t]+)?'
+    r'(?P<name>\w[\w.:+@\u2010\u2212-]*)'
+    r'\((?P<section>[1-9]\w*|n)\)')
+
+
+def find_references(text, exists):
+    """Return a list of the references to other man pages in the text, as
+    (start, end, section, page). Only includes pages for which
+    exists(section, page) is true. References that are split in two lines
+    are included twice, once for each part."""
+    references = []
+    for match in REFERENCE.finditer(text):
+        section = match.group('section')[0]
+        section = SECTION_N if section == 'n' else int(section)
+        name = re.sub('[\u2010\u2212]', '-', match.group('name'))
+        if match.group('start') is not None:
+            start = re.sub('[\u2010\u2212]', '-', match.group('start'))
+            # The hyphen may be part of the name or not
+            for page in (start[:-1] + name, start + name):
+                if exists(section, page):
+                    references.append(
+                        match.span('start') + (section, page))
+                    references.append(
+                        (match.start('name'), match.end(), section, page))
+                    break
+            else:
+                if exists(section, name):
+                    references.append(
+                        (match.start('name'), match.end(), section, name))
+        elif exists(section, name):
+            references.append(match.span() + (section, name))
+    return references
+
+
 def display_help():
     print(_('USAGE:'), os.path.basename(sys.argv[0]),
             _('[OPTIONS] [[section] manpage]'))
@@ -168,6 +207,8 @@ class GTKMan:
     win_width = 0
     find_text = ''
     index_filter = ''
+    # The names of all pages in each section, empty until the index is built
+    page_names = ()
 
     @threaded
     def manpagelists(self):
@@ -241,7 +282,10 @@ class GTKMan:
                     sorted(set(section5)), sorted(set(section6)),
                     sorted(set(section7)), sorted(set(section8)),
                     sorted(set(section9)), sorted(set(sectionn))]
+            self.page_names = [set(i) for i in self.section_lists]
             GLib.idle_add(self.create_index)
+            # A page may already be open
+            GLib.idle_add(self.update_links)
             GLib.idle_add(self.statusbar.hide)
             GLib.idle_add(self.menuitem_index.set_sensitive, True)
             GLib.idle_add(self.toolbutton_index.set_sensitive, True)
@@ -312,8 +356,7 @@ class GTKMan:
         if searchstr != '':
             manpage = self.manpage_stripchars(searchstr)
             section = self.combobox_section.get_active()
-            output = self.manpage(section, manpage)
-            self.textbuffer_set_manpage(output)
+            self.open_page(section, manpage)
 
     def textbuffer_set_manpage(self, output):
         text, spans = parse_formatting(output)
@@ -325,6 +368,112 @@ class GTKMan:
             textbuffer.apply_tag(self.style_tags[style],
                                  textbuffer.get_iter_at_offset(start),
                                  textbuffer.get_iter_at_offset(end))
+        self.update_links()
+
+    def page_exists(self, section, page):
+        return section <= len(self.page_names) \
+                and page in self.page_names[section - 1]
+
+    def update_links(self):
+        textbuffer = self.textbuffer_manpage
+        start, end = textbuffer.get_bounds()
+        textbuffer.remove_tag(self.tag_link, start, end)
+        self.links = find_references(
+            textbuffer.get_text(start, end, False), self.page_exists)
+        for start, end, section, page in self.links:
+            textbuffer.apply_tag(self.tag_link,
+                                 textbuffer.get_iter_at_offset(start),
+                                 textbuffer.get_iter_at_offset(end))
+
+    def link_at(self, x, y):
+        """Return the section and the page of the link at the coordinates of
+        an event in the textview, or None if there isn't any."""
+        x, y = self.textview_manpage.window_to_buffer_coords(
+            Gtk.TextWindowType.TEXT, int(x), int(y))
+        over_text, textiter = self.textview_manpage.get_iter_at_location(x, y)
+        if over_text and textiter.has_tag(self.tag_link):
+            offset = textiter.get_offset()
+            for start, end, section, page in self.links:
+                if start <= offset < end:
+                    return section, page
+        return None
+
+    def set_mouse_pointer(self, name):
+        window = self.textview_manpage.get_window(Gtk.TextWindowType.TEXT)
+        window.set_cursor(
+            Gdk.Cursor.new_from_name(window.get_display(), name))
+
+    def on_textview_manpage_motion_notify_event(self, widget, event):
+        if self.link_at(event.x, event.y) is not None:
+            self.set_mouse_pointer('pointer')
+        else:
+            self.set_mouse_pointer('text')
+        return False
+
+    def on_textview_manpage_button_release_event(self, widget, event):
+        # Don't follow links when selecting text
+        if event.button != 1 or self.textbuffer_manpage.get_has_selection():
+            return False
+        link = self.link_at(event.x, event.y)
+        if link is not None:
+            self.open_page(*link)
+            self.set_mouse_pointer('text')
+        return False
+
+    def get_scroll_position(self):
+        """Return the offset of the first visible character"""
+        if self.pending_scroll is not None:
+            return self.pending_scroll
+        y = self.textview_manpage.get_visible_rect().y
+        return self.textview_manpage.get_line_at_y(y)[0].get_offset()
+
+    def set_scroll_position(self, offset):
+        # Find next/previous start from the cursor
+        self.textbuffer_manpage.place_cursor(
+            self.textbuffer_manpage.get_iter_at_offset(offset))
+        # The position of the text is only known after GTK has calculated the
+        # layout, which it does before calling any idle functions
+        if self.pending_scroll is None:
+            GLib.idle_add(self.apply_pending_scroll)
+        self.pending_scroll = offset
+
+    def apply_pending_scroll(self):
+        textiter = self.textbuffer_manpage.get_iter_at_offset(
+            self.pending_scroll)
+        self.pending_scroll = None
+        y, height = self.textview_manpage.get_line_yrange(textiter)
+        self.scrolledwindow_manpage.get_vadjustment().set_value(y)
+
+    def add_to_history(self, section, page):
+        if self.history:
+            current = self.history[self.history_position]
+            if current[:2] == [section, page]:
+                return
+            current[2] = self.get_scroll_position()
+        del self.history[self.history_position + 1:]
+        self.history.append([section, page, 0])
+        self.history_position = len(self.history) - 1
+
+    def update_history_buttons(self):
+        self.toolbutton_back.set_sensitive(self.history_position > 0)
+        self.toolbutton_forward.set_sensitive(
+            self.history_position < len(self.history) - 1)
+
+    def go_to_history(self, position):
+        if position < 0 or position >= len(self.history):
+            return
+        self.history[self.history_position][2] = self.get_scroll_position()
+        self.history_position = position
+        section, page, offset = self.history[position]
+        self.show_page(section, page)
+        self.set_scroll_position(offset)
+        self.update_history_buttons()
+
+    def on_toolbutton_back_clicked(self, widget):
+        self.go_to_history(self.history_position - 1)
+
+    def on_toolbutton_forward_clicked(self, widget):
+        self.go_to_history(self.history_position + 1)
 
     def on_entry_search_activate(self, widget):
         self.menuitem_findnext.set_sensitive(False)
@@ -634,6 +783,12 @@ class GTKMan:
         return True
 
     def open_page(self, section, manpage):
+        self.add_to_history(section, manpage)
+        self.show_page(section, manpage)
+        self.set_scroll_position(0)
+        self.update_history_buttons()
+
+    def show_page(self, section, manpage):
         output = self.manpage(section, manpage)
         # Changing the section would load the page a second time
         self.combobox_section.handler_block_by_func(
@@ -645,6 +800,14 @@ class GTKMan:
         self.entry_search.set_text(manpage)
 
     def __init__(self):
+        # The links in the current page, as returned by find_references
+        self.links = []
+        # The section, page and scroll position of all visited pages
+        self.history = []
+        self.history_position = -1
+        # Where to scroll to, when the layout of the page is ready
+        self.pending_scroll = None
+
         builder = Gtk.Builder()
         builder.set_translation_domain("gtkman")
         if os.path.exists('gtkman.ui'):
@@ -659,11 +822,14 @@ class GTKMan:
         self.window = builder.get_object('gtkman')
         self.textview_manpage = builder.get_object('textview_manpage')
         self.textbuffer_manpage = builder.get_object('textbuffer_manpage')
+        self.scrolledwindow_manpage = builder.get_object('scrolledwindow1')
         self.entry_search = builder.get_object('entry_search')
         self.combobox_section = builder.get_object('combobox_section')
         self.liststore_section = builder.get_object('liststore_section')
         self.menuitem_index = builder.get_object('menuitem_index')
         self.toolbutton_index = builder.get_object('toolbutton_index')
+        self.toolbutton_back = builder.get_object('toolbutton_back')
+        self.toolbutton_forward = builder.get_object('toolbutton_forward')
 
         # Populate the man section combobox
         self.liststore_section.append([0, _('Any')])
@@ -769,6 +935,11 @@ class GTKMan:
                 "Italic", style=Pango.Style.ITALIC),
             'underline': self.textbuffer_manpage.create_tag(
                 "Underline", underline=Pango.Underline.SINGLE)}
+        # Links use the same color as in the rest of the desktop
+        self.tag_link = self.textbuffer_manpage.create_tag(
+            "Link", underline=Pango.Underline.SINGLE,
+            foreground_rgba=self.textview_manpage.get_style_context(
+                ).get_color(Gtk.StateFlags.LINK))
 
         builder.connect_signals(self)
 
