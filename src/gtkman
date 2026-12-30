@@ -293,7 +293,7 @@ class GTKMan:
         Gtk.main_quit()
 
     @threaded
-    def on_menuitem_new_activate(self, wdiget):
+    def on_menuitem_new_activate(self, widget):
         # Run this same script, which may not be the one in PATH
         subprocess.Popen([sys.executable, os.path.abspath(__file__)],
                          shell=False)
@@ -558,7 +558,7 @@ class GTKMan:
         self.liststore_section.append([6, _('Games et. al (6)')])
         self.liststore_section.append([7, _('Miscellanea (7)')])
         self.liststore_section.append(
-            [8, _('System administration tools and deamons (8)')])
+            [8, _('System administration tools and daemons (8)')])
         self.liststore_section.append([9, _('Kernel routines (9)')])
         self.liststore_section.append(
             [SECTION_N, _('Tcl/Tk commands (n)')])
@@ -607,7 +607,7 @@ class GTKMan:
         self.liststore_index_section.append([6, _('Games et. al (6)')])
         self.liststore_index_section.append([7, _('Miscellanea (7)')])
         self.liststore_index_section.append(
-            [8, _('System administration tools and deamons (8)')])
+            [8, _('System administration tools and daemons (8)')])
         self.liststore_index_section.append([9, _('Kernel routines (9)')])
         self.liststore_index_section.append(
             [SECTION_N, _('Tcl/Tk commands (n)')])
