@@ -377,7 +377,7 @@
     <property name="skip-pager-hint">True</property>
     <property name="transient-for">gtkman</property>
     <property name="program-name">GTKMan</property>
-    <property name="copyright">Copyright © 2011-2022 George Vlahavas</property>
+    <property name="copyright">Copyright © 2011-2026 George Vlahavas</property>
     <property name="comments" translatable="yes">A simple GTK+3 manual page viewer</property>
     <property name="website">https://github.com/gapan/gtkman</property>
     <property name="license">                    GNU GENERAL PUBLIC LICENSE
