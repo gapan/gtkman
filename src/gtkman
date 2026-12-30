@@ -66,6 +66,9 @@ class GTKMan:
             if status == 0:
                 dirs = output.rsplit('\n')[0].split(':')
                 for i in dirs:
+                    # man -w may list directories that don't exist
+                    if not os.path.isdir(i):
+                        continue
                     for j in os.listdir(i):
                         path = i + '/' + j
                         if j.startswith('man') and os.path.isdir(path):
