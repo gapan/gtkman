@@ -97,7 +97,7 @@ class GTKMan:
             cmd = ['man', '-w']
             process = subprocess.Popen(
                 cmd, shell=False, close_fds=True, stdout=subprocess.PIPE)
-            output = process.communicate()[0].decode()
+            output = os.fsdecode(process.communicate()[0])
             status = process.returncode
             section1 = []
             section2 = []
@@ -224,7 +224,9 @@ class GTKMan:
         p2 = subprocess.Popen(cmd2, stdin=p1.stdout,
                               stdout=subprocess.PIPE, stderr=DEVNULL)
         p1.stdout.close()
-        output = p2.communicate()[0].decode()
+        # The output is in the encoding of the locale, not always in UTF-8
+        output = p2.communicate()[0].decode(
+            locale.getpreferredencoding(False), errors='replace')
         status = p1.wait()
         if status != 0:
             output = _('No manual page found for "%(name)s"') % {'name': page}
