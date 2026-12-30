@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-04-27 20:21+0300\n"
+"POT-Creation-Date: 2026-12-30 03:26+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -29,7 +29,7 @@ msgstr ""
 msgid "New"
 msgstr ""
 
-#: src/gtkman.ui:78 src/gtkman.ui:212
+#: src/gtkman.ui:78 src/gtkman.ui:244
 msgid "Index"
 msgstr ""
 
@@ -41,7 +41,7 @@ msgstr ""
 msgid "_Edit"
 msgstr ""
 
-#: src/gtkman.ui:118 src/gtkman.ui:1410
+#: src/gtkman.ui:118 src/gtkman.ui:1498
 msgid "Preferences"
 msgstr ""
 
@@ -49,7 +49,7 @@ msgstr ""
 msgid "_Search"
 msgstr ""
 
-#: src/gtkman.ui:141 src/gtkman.ui:1088 src/gtkman.ui:1125
+#: src/gtkman.ui:141 src/gtkman.ui:1122 src/gtkman.ui:1159
 msgid "Find"
 msgstr ""
 
@@ -69,113 +69,137 @@ msgstr ""
 msgid "About"
 msgstr ""
 
-#: src/gtkman.ui:244
+#: src/gtkman.ui:212 src/gtkman.ui:213
+msgid "Back"
+msgstr ""
+
+#: src/gtkman.ui:228 src/gtkman.ui:229
+msgid "Forward"
+msgstr ""
+
+#: src/gtkman.ui:276
 msgid "Manual page:"
 msgstr ""
 
-#: src/gtkman.ui:277 src/gtkman.ui:1323
+#: src/gtkman.ui:309 src/gtkman.ui:1370
 msgid "Section:"
 msgstr ""
 
-#: src/gtkman.ui:350
+#: src/gtkman.ui:384
 msgid "Creating manual page index..."
 msgstr ""
 
-#: src/gtkman.ui:381 gtkman.desktop.in.h:2
+#: src/gtkman.ui:415 gtkman.desktop.in.h:2
 msgid "A simple GTK+3 manual page viewer"
 msgstr ""
 
-#: src/gtkman.ui:1059
+#: src/gtkman.ui:1093
 msgid "translator-credits"
 msgstr ""
 
-#: src/gtkman.ui:1111 src/gtkman.ui:1268
+#: src/gtkman.ui:1145 src/gtkman.ui:1315
 msgid "Cancel"
 msgstr ""
 
-#: src/gtkman.ui:1162
+#: src/gtkman.ui:1196
 msgid "Find what:"
 msgstr ""
 
-#: src/gtkman.ui:1212
+#: src/gtkman.ui:1230
+msgid "Text not found"
+msgstr ""
+
+#: src/gtkman.ui:1259
 msgid "Match case"
 msgstr ""
 
-#: src/gtkman.ui:1245
+#: src/gtkman.ui:1292
 msgid "Manual page index"
 msgstr ""
 
-#: src/gtkman.ui:1284
+#: src/gtkman.ui:1331
 msgid "Open"
 msgstr ""
 
-#: src/gtkman.ui:1481
+#: src/gtkman.ui:1413
+msgid "Filter:"
+msgstr ""
+
+#: src/gtkman.ui:1569
 msgid "Manpage width (in characters):"
 msgstr ""
 
-#: src/gtkman:104
+#: src/gtkman:170
+msgid "USAGE:"
+msgstr ""
+
+#: src/gtkman:171
+msgid "[OPTIONS] [[section] manpage]"
+msgstr ""
+
+#: src/gtkman:173
+msgid "OPTIONS:"
+msgstr ""
+
+#: src/gtkman:174
+msgid "this help message"
+msgstr ""
+
+#: src/gtkman:278
 msgid "ERROR: Couldn't build index."
 msgstr ""
 
-#: src/gtkman:116
+#: src/gtkman:294 src/gtkman:344
 msgid "ERROR: man command not found."
 msgstr ""
 
-#: src/gtkman:167
+#: src/gtkman:346
 #, python-format
 msgid "No manual page found for \"%(name)s\""
 msgstr ""
 
-#: src/gtkman:215
-msgid "USAGE:"
-msgstr ""
-
-#: src/gtkman:216
-msgid "[OPTIONS] [[section] manpage]"
-msgstr ""
-
-#: src/gtkman:218
-msgid "OPTIONS:"
-msgstr ""
-
-#: src/gtkman:219
-msgid "this help message"
-msgstr ""
-
-#: src/gtkman:500 src/gtkman:545
+#: src/gtkman:847 src/gtkman:897
 msgid "Any"
 msgstr ""
 
-#: src/gtkman:501 src/gtkman:546
+#: src/gtkman:848 src/gtkman:898
 msgid "User commands (1)"
 msgstr ""
 
-#: src/gtkman:502 src/gtkman:547
+#: src/gtkman:849 src/gtkman:899
 msgid "System calls (2)"
 msgstr ""
 
-#: src/gtkman:503 src/gtkman:548
+#: src/gtkman:850 src/gtkman:900
 msgid "C library functions (3)"
 msgstr ""
 
-#: src/gtkman:504 src/gtkman:550
+#: src/gtkman:851 src/gtkman:902
 msgid "Devices and special files (4)"
 msgstr ""
 
-#: src/gtkman:506 src/gtkman:552
+#: src/gtkman:853 src/gtkman:904
 msgid "File formats and conventions (5)"
 msgstr ""
 
-#: src/gtkman:507 src/gtkman:553
-msgid "Games et. al (6)"
+#: src/gtkman:854 src/gtkman:905
+msgid "Games et al. (6)"
 msgstr ""
 
-#: src/gtkman:508 src/gtkman:554
+#: src/gtkman:855 src/gtkman:906
 msgid "Miscellanea (7)"
 msgstr ""
 
-#: src/gtkman:510 src/gtkman:556
-msgid "System administration tools and deamons (8)"
+#: src/gtkman:857 src/gtkman:908
+msgid "System administration tools and daemons (8)"
+msgstr ""
+
+#: src/gtkman:858 src/gtkman:909
+msgid "Kernel routines (9)"
+msgstr ""
+
+#: src/gtkman:860 src/gtkman:911
+msgid "Tcl/Tk commands (n)"
 msgstr ""
 
 #: gtkman.desktop.in.h:1
