@@ -19,11 +19,12 @@ gtkman - A simple GTK+3 manual page viewer
 the GTK+3 toolkit. It displays manual pages using the default system
 monospace font, including any bold and underlined text. References to
 other manual pages are clickable and there is also an index of all
-installed manual pages, which can be filtered by section and name. A
-specific section to look in for a certain manual page can be specified.
-It can also be launched from the command line in place of the classic
-**man** command, specifying the manual page and optionally the section.
-Valid sections are 1 to 9 and n.
+installed manual pages, which can be filtered by section and name.
+Middle-clicking a reference, or clicking it while holding down the Ctrl
+key, opens it in a new window. A specific section to look in for a
+certain manual page can be specified. It can also be launched from the
+command line in place of the classic **man** command, specifying the
+manual page and optionally the section. Valid sections are 1 to 9 and n.
 
 = GENERAL OPTIONS =
 

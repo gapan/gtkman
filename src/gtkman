@@ -411,11 +411,19 @@ class GTKMan:
         return False
 
     def on_textview_manpage_button_release_event(self, widget, event):
+        if event.button not in (1, 2):
+            return False
         # Don't follow links when selecting text
-        if event.button != 1 or self.textbuffer_manpage.get_has_selection():
+        if event.button == 1 and self.textbuffer_manpage.get_has_selection():
             return False
         link = self.link_at(event.x, event.y)
-        if link is not None:
+        if link is None:
+            return False
+        if event.button == 2 or event.state & Gdk.ModifierType.CONTROL_MASK:
+            section, page = link
+            self.open_new_window(
+                'n' if section == SECTION_N else str(section), page)
+        else:
             self.open_page(*link)
             self.set_mouse_pointer('text')
         return False
@@ -519,10 +527,14 @@ class GTKMan:
         Gtk.main_quit()
 
     @threaded
-    def on_menuitem_new_activate(self, widget):
+    def open_new_window(self, *args):
         # Run this same script, which may not be the one in PATH
-        subprocess.Popen([sys.executable, os.path.abspath(__file__)],
-                         shell=False)
+        subprocess.Popen(
+            [sys.executable, os.path.abspath(__file__)] + list(args),
+            shell=False)
+
+    def on_menuitem_new_activate(self, widget):
+        self.open_new_window()
 
     def on_menuitem_prefs_activate(self, widget):
         try:

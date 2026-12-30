@@ -480,7 +480,7 @@ class NavigationTest(GTKManTestCase):
     def add_pages(self, content):
         self.add_command('man', FAKE_MAN + content)
 
-    def click(self, offset, button=1):
+    def click(self, offset, button=1, state=0):
         view = self.app.textview_manpage
         while Gtk.events_pending():
             Gtk.main_iteration()
@@ -489,7 +489,8 @@ class NavigationTest(GTKManTestCase):
         x, y = view.buffer_to_window_coords(
             Gtk.TextWindowType.TEXT, rect.x + rect.width // 2,
             rect.y + rect.height // 2)
-        event = mock.Mock(x=x, y=y, button=button)
+        event = mock.Mock(
+            x=x, y=y, button=button, state=gtkman.Gdk.ModifierType(state))
         self.app.on_textview_manpage_motion_notify_event(view, event)
         self.app.on_textview_manpage_button_release_event(view, event)
 
@@ -518,6 +519,30 @@ class NavigationTest(GTKManTestCase):
         textbuffer.place_cursor(textbuffer.get_start_iter())
         self.click(text.index('cp(1)'))
         self.assertEqual(self.current(), (1, 'cp'))
+
+    def test_click_opens_new_window(self):
+        self.add_pages('echo "see cp(1) or array(n) or mv(1)"\n')
+        self.app.page_names[gtkman.SECTION_N - 1] = {'array'}
+        self.app.open_page(1, 'ls')
+        text = self.text(self.app)
+        control = gtkman.Gdk.ModifierType.CONTROL_MASK
+        with mock.patch.object(gtkman.subprocess, 'Popen') as popen:
+            # Not a link
+            self.click(text.index('mv(1)'), button=2)
+            for page, options, args in (
+                    ('cp(1)', {'button': 2}, ['1', 'cp']),
+                    ('cp(1)', {'state': control}, ['1', 'cp']),
+                    ('array(n)', {'button': 2}, ['n', 'array'])):
+                with self.subTest(page=page, options=options):
+                    popen.reset_mock()
+                    self.click(text.index(page), **options)
+                    self.wait_for(lambda: popen.called)
+                    popen.assert_called_once()
+                    self.assertEqual(popen.call_args[0][0],
+                                     [sys.executable, SCRIPT] + args)
+        # The current page doesn't change
+        self.assertEqual(self.current(), (1, 'ls'))
+        self.assertEqual(self.buttons(), (False, False))
 
     def test_links_are_added_when_index_is_ready(self):
         mandir = os.path.join(self.tmp, 'pages')
