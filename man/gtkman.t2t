@@ -16,11 +16,14 @@ gtkman - A simple GTK+3 manual page viewer
 = DESCRIPTION =
 
 **GTKMan** is a simple manual page viewer written in Python and using
-the GTK+3 toolkit. It displays manual pages in simple text form using
-the default system monospace font. A specific section to look in for a
-certain manual page can be specified. It can also be launched from the
-command line in place of the classic **man** command, specifying the
-manual page and optionally the section.
+the GTK+3 toolkit. It displays manual pages using the default system
+monospace font, including any bold and underlined text. References to
+other manual pages are clickable and there is also an index of all
+installed manual pages, which can be filtered by section and name. A
+specific section to look in for a certain manual page can be specified.
+It can also be launched from the command line in place of the classic
+**man** command, specifying the manual page and optionally the section.
+Valid sections are 1 to 9 and n.
 
 = GENERAL OPTIONS =
 

@@ -3,7 +3,10 @@
 GTKMan is a simple GTK+3 manual page viewer, written in Python. Manual
 pages are viewed by specifying their name and optionally the section
 they are in, just as with the original man command. The manual pages are
-displayed in simple text form using the default system monospace font.
+displayed using the default system monospace font, including any bold and
+underlined text. References to other manual pages are clickable and there
+is also an index of all installed manual pages, which can be filtered by
+section and name.
 
 ## Translation
 
