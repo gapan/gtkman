@@ -310,7 +310,16 @@ class GTKMan:
 
     def on_menuitem_find_activate(self, widget):
         self.entry_find.set_text('')
+        self.label_find_notfound.hide()
         self.dialog_find.show()
+
+    def on_find_changed(self, widget, data=None):
+        self.label_find_notfound.hide()
+
+    def show_find_notfound(self):
+        # Keep the dialog open, so that the text can be corrected
+        self.label_find_notfound.show()
+        self.entry_find.grab_focus()
 
     def on_menuitem_findnext_activate(self, widget):
         sel_start_iter = self.textbuffer_manpage.get_iter_at_mark(
@@ -395,7 +404,6 @@ class GTKMan:
     def on_entry_find_activate(self, widget):
         self.menuitem_findnext.set_sensitive(False)
         self.menuitem_findprev.set_sensitive(False)
-        self.dialog_find.hide()
         text = self.entry_find.get_text()
         # Used by find next/previous
         self.find_text = text
@@ -404,6 +412,7 @@ class GTKMan:
         end_iter = self.textbuffer_manpage.get_end_iter()
         length_all = self.textbuffer_manpage.get_char_count()
         if length_all == 0:
+            self.show_find_notfound()
             return False
         found = False
         match_case = self.switch_matchcase.get_active()
@@ -426,6 +435,7 @@ class GTKMan:
                 self.textview_manpage.scroll_to_mark(
                     self.textbuffer_manpage.get_insert(), 0, 0, 0, 0)
                 found = True
+                self.dialog_find.hide()
                 self.menuitem_findnext.set_sensitive(True)
                 self.menuitem_findprev.set_sensitive(True)
             else:
@@ -433,6 +443,7 @@ class GTKMan:
                 sel_end_iter.forward_char()
                 count += 1
                 if count == length_all:
+                    self.show_find_notfound()
                     return False
 
     def on_menuitem_about_activate(self, widget):
@@ -581,6 +592,8 @@ class GTKMan:
         self.entry_find.set_text('')
         self.switch_matchcase = builder.get_object(
             'switch_matchcase')
+        self.label_find_notfound = builder.get_object(
+            'label_find_notfound')
 
         #
         # About dialog
