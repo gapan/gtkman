@@ -420,10 +420,7 @@ class GTKMan:
         self.liststore_index, iter = selected.get_selected()
         section = self.liststore_index.get_value(iter, 0)
         manpage = self.liststore_index.get_value(iter, 1)
-        output = self.manpage(section, manpage)
-        self.textbuffer_set_mono_text(output)
-        self.entry_search.set_text(manpage)
-        self.combobox_section.set_active(section)
+        self.open_page(section, manpage)
 
     def on_button_index_open_clicked(self, widget):
         self.dialog_index.hide()
@@ -432,10 +429,7 @@ class GTKMan:
         try:
             section = self.liststore_index.get_value(iter, 0)
             manpage = self.liststore_index.get_value(iter, 1)
-            output = self.manpage(section, manpage)
-            self.textbuffer_set_mono_text(output)
-            self.entry_search.set_text(manpage)
-            self.combobox_section.set_active(section)
+            self.open_page(section, manpage)
         except TypeError:
             pass
 
@@ -489,10 +483,14 @@ class GTKMan:
         self.dialog_prefs.hide()
         return True
 
-    def open_page(self, section, searchstr):
-        manpage = self.manpage_stripchars(searchstr)
+    def open_page(self, section, manpage):
         output = self.manpage(section, manpage)
+        # Changing the section would load the page a second time
+        self.combobox_section.handler_block_by_func(
+            self.on_combobox_section_changed)
         self.combobox_section.set_active(section)
+        self.combobox_section.handler_unblock_by_func(
+            self.on_combobox_section_changed)
         self.textbuffer_set_mono_text(output)
         self.entry_search.set_text(manpage)
 
@@ -614,6 +612,6 @@ if __name__ == "__main__":
     section, page = parse_args(sys.argv[1:])
     app = GTKMan()
     if page is not None:
-        app.open_page(section, page)
+        app.open_page(section, app.manpage_stripchars(page))
     app.window.show()
     Gtk.main()
