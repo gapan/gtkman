@@ -184,10 +184,11 @@ class GTKMan:
 
     def manpage(self, section, page):
         DEVNULL = open('/dev/null', 'w')
+        # Use "--", so that names starting with "-" are not taken as options
         if section == 0:
-            cmd1 = ['man', page]
+            cmd1 = ['man', '--', page]
         else:
-            cmd1 = ['man', str(section), page]
+            cmd1 = ['man', '--', str(section), page]
         # Pipe the output of the man command through "col -b" to remove
         # all formatting characters
         p1 = subprocess.Popen(cmd1, shell=False, close_fds=True,
