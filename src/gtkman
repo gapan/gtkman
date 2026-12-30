@@ -248,12 +248,14 @@ class GTKMan:
             print(e, file=sys.stderr)
 
     def gtk_main_quit(self, widget, data=None):
-        try:
-            self.config.add_section('Window')
-        except configparser.DuplicateSectionError:
-            pass
-        self.config.set('Window', 'width', self.win_width)
-        self.config.set('Window', 'height', self.win_height)
+        # The size is 0 if no configure event was ever received
+        if self.win_width > 0 and self.win_height > 0:
+            try:
+                self.config.add_section('Window')
+            except configparser.DuplicateSectionError:
+                pass
+            self.config.set('Window', 'width', self.win_width)
+            self.config.set('Window', 'height', self.win_height)
         self.save_config()
         Gtk.main_quit()
 
