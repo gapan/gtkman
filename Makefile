@@ -38,6 +38,10 @@ pot:
 	xgettext --from-code=utf-8 -j -L C -kN_ -o po/gtkman.pot gtkman.desktop.in.h
 	rm gtkman.desktop.in.h
 
+.PHONY: check
+check:
+	xvfb-run -a python3 tests/test_gtkman.py
+
 .PHONY: clean
 clean:
 	rm -f gtkman.desktop

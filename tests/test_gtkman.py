@@ -1,0 +1,517 @@
+#!/usr/bin/env python3
+# vim:et:sta:sts=4:sw=4:ts=8:tw=79:
+"""Tests for gtkman. They need a display, "make check" runs them using
+xvfb-run. A fake man command and a temporary configuration file are used, so
+the results don't depend on the system and user files are never touched."""
+
+import configparser
+import importlib.machinery
+import importlib.util
+import os
+import re
+import subprocess
+import sys
+import tempfile
+import threading
+import time
+import unittest
+import xml.etree.ElementTree as ElementTree
+from unittest import mock
+
+SRC = os.path.join(
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'src')
+SCRIPT = os.path.join(SRC, 'gtkman')
+UI = os.path.join(SRC, 'gtkman.ui')
+
+# Don't translate anything, so that messages can be compared
+os.environ['LANGUAGE'] = 'C'
+# Don't leave a __pycache__ directory in src
+sys.dont_write_bytecode = True
+
+# Prints its arguments and logs them, one line per call. Fails for pages
+# named "missing".
+FAKE_MAN = '''#!/bin/sh
+if [ "$1" = "-w" ]; then
+    echo "$FAKE_MANPATH"
+    exit 0
+fi
+echo "$@" >> "$FAKE_MAN_LOG"
+for i in "$@"; do
+    [ "$i" = "missing" ] && exit 16
+done
+echo "page: $@"
+'''
+
+
+def load_script():
+    loader = importlib.machinery.SourceFileLoader('gtkman', SCRIPT)
+    spec = importlib.util.spec_from_loader('gtkman', loader)
+    module = importlib.util.module_from_spec(spec)
+    loader.exec_module(module)
+    return module
+
+
+def setUpModule():
+    global gtkman, Gtk
+    # gtkman.ui is loaded from the current directory
+    os.chdir(SRC)
+    gtkman = load_script()
+    Gtk = gtkman.Gtk
+    if not Gtk.init_check()[0]:
+        raise RuntimeError('No display found, use "make check"')
+
+
+class GTKManTestCase(unittest.TestCase):
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.tmp = tmp.name
+        self.config_file = os.path.join(self.tmp, 'config', 'gtkman')
+        self.man_log = os.path.join(self.tmp, 'man.log')
+        self.bin = os.path.join(self.tmp, 'bin')
+        os.mkdir(self.bin)
+        self.add_command('man', FAKE_MAN)
+        env = mock.patch.dict(os.environ, {
+            'PATH': self.bin + ':' + os.environ['PATH'],
+            'FAKE_MANPATH': '',
+            'FAKE_MAN_LOG': self.man_log})
+        env.start()
+        self.addCleanup(env.stop)
+
+    def add_command(self, name, content):
+        path = os.path.join(self.bin, name)
+        with open(path, 'w') as f:
+            f.write(content)
+        os.chmod(path, 0o755)
+
+    def create_app(self, index=False):
+        """Every app has its own configuration, as if it was running in a
+        separate process. The index is not built, unless requested."""
+        attributes = {'config': configparser.RawConfigParser(),
+                      'config_file': self.config_file}
+        if not index:
+            attributes['manpagelists'] = lambda self: None
+        app = type('App', (gtkman.GTKMan,), attributes)()
+        self.addCleanup(self.destroy_app, app)
+        return app
+
+    def destroy_app(self, app):
+        with mock.patch.object(Gtk, 'main_quit'):
+            app.window.destroy()
+
+    def man_calls(self):
+        if not os.path.exists(self.man_log):
+            return []
+        with open(self.man_log) as f:
+            return f.read().splitlines()
+
+    def text(self, app):
+        start, end = app.textbuffer_manpage.get_bounds()
+        return app.textbuffer_manpage.get_text(start, end, False)
+
+    def wait_for(self, condition):
+        end = time.monotonic() + 10
+        while not condition():
+            if time.monotonic() > end:
+                self.fail('Timed out')
+            while Gtk.events_pending():
+                Gtk.main_iteration()
+            time.sleep(0.01)
+
+
+class ArgumentsTest(GTKManTestCase):
+
+    def parse_invalid(self, *args):
+        with mock.patch.object(gtkman, 'display_help') as display_help:
+            with self.assertRaises(SystemExit) as e:
+                gtkman.parse_args(list(args))
+        display_help.assert_called_once_with()
+        return e.exception.code
+
+    def test_valid(self):
+        self.assertEqual(gtkman.parse_args([]), (0, None))
+        self.assertEqual(gtkman.parse_args(['ls']), (0, 'ls'))
+        for section in range(10):
+            self.assertEqual(
+                gtkman.parse_args([str(section), 'ls']), (section, 'ls'))
+        self.assertEqual(
+            gtkman.parse_args(['n', 'array']), (gtkman.SECTION_N, 'array'))
+
+    def test_invalid(self):
+        for section in ('10', '-1', 'x', 'N', ''):
+            with self.subTest(section=section):
+                self.assertEqual(self.parse_invalid(section, 'ls'), 2)
+        self.assertEqual(self.parse_invalid('1', 'ls', 'man'), 2)
+
+    def run_script(self, *args, **env):
+        environ = dict(os.environ, **env)
+        environ.pop('DISPLAY', None)
+        environ.pop('WAYLAND_DISPLAY', None)
+        return subprocess.run(
+            [sys.executable, SCRIPT] + list(args), env=environ, timeout=30,
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+
+    def test_help_without_display(self):
+        for option in ('-h', '--help'):
+            result = self.run_script(option)
+            self.assertEqual(result.returncode, 0)
+            self.assertIn(b'--help', result.stdout)
+
+    def test_locale_not_available(self):
+        result = self.run_script('--help', LC_ALL='xx_XX.UTF-8')
+        self.assertEqual(result.returncode, 0)
+        self.assertIn(b'--help', result.stdout)
+
+
+class IndexTest(GTKManTestCase):
+
+    def create_pages(self, *pages):
+        mandir = os.path.join(self.tmp, 'pages')
+        for page in pages:
+            path = os.path.join(mandir, page)
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            open(path, 'w').close()
+        return mandir
+
+    def create_indexed_app(self, *dirs):
+        os.environ['FAKE_MANPATH'] = ':'.join(dirs)
+        app = self.create_app(index=True)
+        self.wait_for(app.menuitem_index.get_sensitive)
+        return app
+
+    def rows(self, app, section=0):
+        app.combobox_index_section.set_active(section)
+        return [tuple(row)[:2] for row in app.liststore_index]
+
+    def test_sections(self):
+        pages = ['man%s/page%s.%s.gz' % (i, i, i) for i in '123456789n']
+        app = self.create_indexed_app(self.create_pages(*pages))
+        for section in range(1, 10):
+            self.assertEqual(
+                self.rows(app, section), [(section, 'page%d' % section)])
+        self.assertEqual(
+            self.rows(app, gtkman.SECTION_N), [(gtkman.SECTION_N, 'pagen')])
+        self.assertEqual(len(self.rows(app)), 10)
+
+    def test_any_section_has_no_duplicates(self):
+        app = self.create_indexed_app(
+            self.create_pages('man1/printf.1.gz', 'man3/printf.3.gz'))
+        self.assertEqual(self.rows(app), [(0, 'printf')])
+
+    def test_compression(self):
+        app = self.create_indexed_app(self.create_pages(
+            'man1/a.1', 'man1/b.1.gz', 'man1/c.1.xz', 'man1/d.1.bz2',
+            'man1/e.1.Z', 'man1/f.1.zst', 'man1/g.1.lz', 'man1/h.1.lzma'))
+        self.assertEqual([row[1] for row in self.rows(app, 1)],
+                         list('abcdefgh'))
+
+    def test_not_section_n(self):
+        app = self.create_indexed_app(self.create_pages('mann/page.new'))
+        self.assertEqual(self.rows(app), [])
+
+    def test_missing_directory(self):
+        app = self.create_indexed_app(
+            '/nonexistent', self.create_pages('man1/ls.1'))
+        self.assertEqual(self.rows(app), [(0, 'ls')])
+
+    @unittest.skipIf(os.geteuid() == 0, 'root can read all directories')
+    def test_unreadable_directory(self):
+        unreadable = os.path.join(self.tmp, 'unreadable')
+        os.mkdir(unreadable, 0o000)
+        app = self.create_indexed_app(
+            unreadable, self.create_pages('man1/ls.1'))
+        self.assertEqual(self.rows(app), [(0, 'ls')])
+
+    def test_man_not_installed(self):
+        os.environ['PATH'] = '/nonexistent'
+        app = self.create_app(index=True)
+        self.wait_for(lambda: app.label_statusbar.get_text()
+                      == 'ERROR: man command not found.')
+        self.assertFalse(app.menuitem_index.get_sensitive())
+
+    def test_created_in_main_thread(self):
+        threads = []
+        create_index = gtkman.GTKMan.create_index
+
+        def wrapper(app):
+            threads.append(threading.current_thread())
+            create_index(app)
+
+        with mock.patch.object(gtkman.GTKMan, 'create_index', wrapper):
+            self.create_indexed_app(self.create_pages('man1/ls.1'))
+        self.assertEqual(threads, [threading.main_thread()])
+
+
+class OpenPageTest(GTKManTestCase):
+
+    def test_manpage(self):
+        app = self.create_app()
+        self.assertEqual(app.manpage(0, 'ls'), 'page: -- ls\n')
+        self.assertEqual(app.manpage(1, 'ls'), 'page: -- 1 ls\n')
+        self.assertEqual(
+            app.manpage(gtkman.SECTION_N, 'array'), 'page: -- n array\n')
+
+    def test_page_not_found(self):
+        self.assertEqual(self.create_app().manpage(0, 'missing'),
+                         'No manual page found for "missing"')
+
+    def test_name_is_not_an_option(self):
+        self.create_app().manpage(0, '-w')
+        self.assertEqual(self.man_calls(), ['-- -w'])
+
+    def test_man_not_installed(self):
+        app = self.create_app()
+        os.environ['PATH'] = '/nonexistent'
+        self.assertEqual(
+            app.manpage(0, 'ls'), 'ERROR: man command not found.')
+
+    def test_encoding(self):
+        app = self.create_app()
+        self.add_command('man', "#!/bin/sh\nprintf 'caf\\351'\n")
+        # The real one depends on the available locales
+        self.add_command('col', '#!/bin/sh\ncat\n')
+        for encoding, text in (('ISO-8859-1', 'caf\xe9'),
+                               ('UTF-8', 'caf\ufffd')):
+            with self.subTest(encoding=encoding), mock.patch.object(
+                    gtkman.locale, 'getpreferredencoding',
+                    return_value=encoding):
+                self.assertEqual(app.manpage(0, 'page'), text)
+
+    def test_open_page(self):
+        app = self.create_app()
+        app.open_page(1, 'ls')
+        self.assertEqual(self.text(app), 'page: -- 1 ls\n')
+        self.assertEqual(app.entry_search.get_text(), 'ls')
+        self.assertEqual(app.combobox_section.get_active(), 1)
+        self.assertEqual(self.man_calls(), ['-- 1 ls'])
+
+    def test_search(self):
+        app = self.create_app()
+        app.entry_search.set_text(' ls; something')
+        app.entry_search.activate()
+        self.assertEqual(self.man_calls(), ['-- ls'])
+
+    def test_changing_section_loads_page(self):
+        app = self.create_app()
+        app.open_page(1, 'printf')
+        app.combobox_section.set_active(3)
+        self.assertEqual(self.man_calls(), ['-- 1 printf', '-- 3 printf'])
+
+    def test_open_from_index(self):
+        app = self.create_app()
+        app.liststore_index.append([1, 'ls'])
+        app.liststore_index.append([3, 'printf'])
+        selection = app.treeview_index.get_selection()
+        app.dialog_index.show()
+
+        # Nothing happens if no page is selected
+        selection.unselect_all()
+        app.button_index_open.clicked()
+        self.assertTrue(app.dialog_index.get_visible())
+        self.assertEqual(self.man_calls(), [])
+
+        selection.select_path(0)
+        app.button_index_open.clicked()
+        self.assertFalse(app.dialog_index.get_visible())
+        self.assertEqual(self.man_calls(), ['-- 1 ls'])
+
+        selection.select_path(1)
+        app.treeview_index.row_activated(
+            Gtk.TreePath(1), app.treeview_index.get_column(0))
+        self.assertEqual(self.man_calls(), ['-- 1 ls', '-- 3 printf'])
+
+    def test_new_window_runs_same_script(self):
+        app = self.create_app()
+        with mock.patch.object(gtkman.subprocess, 'Popen') as popen:
+            app.on_menuitem_new_activate(None)
+            self.wait_for(lambda: popen.called)
+        self.assertEqual(popen.call_args[0][0], [sys.executable, SCRIPT])
+
+
+class FindTest(GTKManTestCase):
+
+    def setUp(self):
+        super().setUp()
+        self.app = self.create_app()
+        self.app.textbuffer_set_mono_text('foo bar Foo baz bar foo')
+        self.app.on_menuitem_find_activate(None)
+
+    def find(self, text):
+        self.app.entry_find.set_text(text)
+        self.app.button_find.clicked()
+
+    def place_cursor(self, position):
+        textbuffer = self.app.textbuffer_manpage
+        textbuffer.place_cursor(textbuffer.get_iter_at_offset(position))
+
+    def assertSelected(self, start, end):
+        bounds = self.app.textbuffer_manpage.get_selection_bounds()
+        self.assertEqual([i.get_offset() for i in bounds], [start, end])
+
+    def assertNotFoundShown(self, shown):
+        self.assertEqual(self.app.label_find_notfound.get_visible(), shown)
+
+    def test_next_and_previous(self):
+        self.find('foo')
+        self.assertSelected(0, 3)
+        self.app.on_menuitem_findnext_activate(None)
+        self.assertSelected(8, 11)
+        self.app.on_menuitem_findnext_activate(None)
+        self.assertSelected(20, 23)
+        # There are no more matches
+        self.app.on_menuitem_findnext_activate(None)
+        self.assertSelected(20, 23)
+        self.app.on_menuitem_findprev_activate(None)
+        self.assertSelected(8, 11)
+        self.app.on_menuitem_findprev_activate(None)
+        self.assertSelected(0, 3)
+
+    def test_after_moving_cursor(self):
+        self.find('foo')
+        self.place_cursor(4)
+        self.app.on_menuitem_findnext_activate(None)
+        self.assertSelected(8, 11)
+        # The end of the text is closer than the length of the search text
+        for position in (22, 23):
+            self.place_cursor(position)
+            self.app.on_menuitem_findprev_activate(None)
+            self.assertSelected(20, 23)
+
+    def test_match_case(self):
+        self.app.switch_matchcase.set_active(True)
+        self.find('Foo')
+        self.assertSelected(8, 11)
+        self.app.on_menuitem_find_activate(None)
+        self.find('BAR')
+        self.assertNotFoundShown(True)
+
+    def test_found(self):
+        self.find('bar')
+        self.assertFalse(self.app.dialog_find.get_visible())
+        self.assertNotFoundShown(False)
+        self.assertTrue(self.app.menuitem_findnext.get_sensitive())
+        self.assertTrue(self.app.menuitem_findprev.get_sensitive())
+
+    def test_not_found(self):
+        self.find('nothing')
+        self.assertTrue(self.app.dialog_find.get_visible())
+        self.assertNotFoundShown(True)
+        self.assertFalse(self.app.menuitem_findnext.get_sensitive())
+        self.assertFalse(self.app.menuitem_findprev.get_sensitive())
+
+    def test_not_found_without_page(self):
+        self.app.textbuffer_set_mono_text('')
+        self.find('foo')
+        self.assertNotFoundShown(True)
+
+    def test_not_found_is_cleared(self):
+        self.find('nothing')
+        self.app.entry_find.set_text('noth')
+        self.assertNotFoundShown(False)
+        self.find('nothing')
+        self.app.switch_matchcase.set_active(True)
+        self.assertNotFoundShown(False)
+        self.find('nothing')
+        self.app.on_button_findcancel_clicked(None)
+        self.app.on_menuitem_find_activate(None)
+        self.assertNotFoundShown(False)
+
+
+class ConfigTest(GTKManTestCase):
+
+    def write_config(self, content):
+        os.makedirs(os.path.dirname(self.config_file), exist_ok=True)
+        with open(self.config_file, 'wb') as f:
+            f.write(content)
+
+    def read_config(self):
+        config = configparser.RawConfigParser()
+        config.read(self.config_file)
+        return {name: dict(config[name]) for name in config.sections()}
+
+    def quit(self, app, width=0, height=0):
+        app.win_width, app.win_height = width, height
+        with mock.patch.object(Gtk, 'main_quit') as main_quit:
+            app.gtk_main_quit(None)
+        main_quit.assert_called_once_with()
+
+    def set_width(self, app, width):
+        app.on_menuitem_prefs_activate(None)
+        app.spinbutton_width.set_value(width)
+        app.button_prefs_ok.clicked()
+
+    def test_defaults(self):
+        app = self.create_app()
+        app.on_menuitem_prefs_activate(None)
+        self.assertEqual(app.spinbutton_width.get_value(), 80)
+        self.assertEqual(os.environ['MANWIDTH'], '80')
+
+    def test_saved_values_are_used(self):
+        self.write_config(
+            b'[Window]\nwidth = 900\nheight = 700\n[man]\nwidth = 100\n')
+        app = self.create_app()
+        app.on_menuitem_prefs_activate(None)
+        self.assertEqual(app.spinbutton_width.get_value(), 100)
+        self.assertEqual(os.environ['MANWIDTH'], '100')
+        self.assertEqual(tuple(app.window.get_default_size()), (900, 700))
+
+    def test_invalid_file(self):
+        for content in (b'garbage\n', b'\xff\xfe\n',
+                        b'[Window]\nwidth=a\nheight=5\n[man]\nwidth=b\n'):
+            with self.subTest(content=content):
+                self.write_config(content)
+                app = self.create_app()
+                self.assertEqual(os.environ['MANWIDTH'], '80')
+                self.set_width(app, 90)
+                self.assertEqual(self.read_config()['man'], {'width': '90'})
+
+    def test_window_size(self):
+        self.quit(self.create_app(), 800, 600)
+        size = {'Window': {'width': '800', 'height': '600'}}
+        self.assertEqual(self.read_config(), size)
+        # An unknown size doesn't replace the saved one
+        self.quit(self.create_app())
+        self.assertEqual(self.read_config(), size)
+
+    def test_unknown_window_size(self):
+        self.quit(self.create_app())
+        self.assertEqual(self.read_config(), {})
+
+    def test_two_windows(self):
+        first, second = self.create_app(), self.create_app()
+        self.set_width(first, 100)
+        self.quit(second, 800, 600)
+        self.assertEqual(self.read_config(), {
+            'man': {'width': '100'},
+            'Window': {'width': '800', 'height': '600'}})
+
+    def test_quit_when_saving_fails(self):
+        app = self.create_app()
+        # A directory can't be opened for writing, not even by root
+        os.makedirs(self.config_file)
+        with mock.patch.object(sys, 'stderr'):
+            self.quit(app, 800, 600)
+        os.rmdir(self.config_file)
+
+
+class UIFileTest(unittest.TestCase):
+
+    def test_handlers_exist(self):
+        handlers = {signal.get('handler') for signal
+                    in ElementTree.parse(UI).iter('signal')}
+        self.assertTrue(handlers)
+        for handler in sorted(handlers):
+            with self.subTest(handler=handler):
+                self.assertTrue(hasattr(gtkman.GTKMan, handler))
+
+    def test_objects_exist(self):
+        ids = {obj.get('id') for obj in ElementTree.parse(UI).iter('object')}
+        with open(SCRIPT, encoding='utf-8') as f:
+            used = re.findall(r"get_object\(\s*'(\w+)'\s*\)", f.read())
+        self.assertTrue(used)
+        self.assertEqual(sorted(set(used) - ids), [])
+
+
+if __name__ == '__main__':
+    unittest.main()
