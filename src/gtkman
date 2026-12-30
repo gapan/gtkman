@@ -57,10 +57,14 @@ def parse_args(argv):
         sys.exit(2)
     elif len(argv) == 2:
         try:
-            return int(argv[0]), argv[1]
+            section = int(argv[0])
         except ValueError:
+            section = -1
+        # There are 8 valid sections, 0 means any section
+        if section < 0 or section > 8:
             display_help()
             sys.exit(2)
+        return section, argv[1]
     elif len(argv) == 1:
         if argv[0] == '--help' or argv[0] == '-h':
             display_help()
