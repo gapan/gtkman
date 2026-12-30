@@ -99,7 +99,7 @@ class GTKMan:
                                         section8.append(name)
             else:
                 self.section_lists = []
-                self.create_index()
+                GLib.idle_add(self.create_index)
                 GLib.idle_add(self.label_statusbar.set_text,
                         _("ERROR: Couldn't build index."))
                 return
@@ -107,7 +107,7 @@ class GTKMan:
                     sorted(set(section3)), sorted(set(section4)),
                     sorted(set(section5)), sorted(set(section6)),
                     sorted(set(section7)), sorted(set(section8))]
-            self.create_index()
+            GLib.idle_add(self.create_index)
             GLib.idle_add(self.statusbar.hide)
             GLib.idle_add(self.menuitem_index.set_sensitive, True)
             GLib.idle_add(self.toolbutton_index.set_sensitive, True)
