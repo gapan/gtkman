@@ -60,8 +60,8 @@ def parse_args(argv):
             section = int(argv[0])
         except ValueError:
             section = -1
-        # There are 8 valid sections, 0 means any section
-        if section < 0 or section > 8:
+        # There are 9 valid sections, 0 means any section
+        if section < 0 or section > 9:
             display_help()
             sys.exit(2)
         return section, argv[1]
@@ -96,6 +96,7 @@ class GTKMan:
             section6 = []
             section7 = []
             section8 = []
+            section9 = []
             if status == 0:
                 dirs = output.rsplit('\n')[0].split(':')
                 for i in dirs:
@@ -118,7 +119,7 @@ class GTKMan:
                                         name_section = f
                                     name = name_section.rpartition('.')[0]
                                     section = name_section.rpartition('.')[2]
-                                    # There are 8 valid sections
+                                    # There are 9 valid sections
                                     if section.startswith('1'):
                                         section1.append(name)
                                     elif section.startswith('2'):
@@ -135,6 +136,8 @@ class GTKMan:
                                         section7.append(name)
                                     elif section.startswith('8'):
                                         section8.append(name)
+                                    elif section.startswith('9'):
+                                        section9.append(name)
             else:
                 self.section_lists = []
                 GLib.idle_add(self.create_index)
@@ -144,7 +147,8 @@ class GTKMan:
             self.section_lists = [sorted(set(section1)), sorted(set(section2)),
                     sorted(set(section3)), sorted(set(section4)),
                     sorted(set(section5)), sorted(set(section6)),
-                    sorted(set(section7)), sorted(set(section8))]
+                    sorted(set(section7)), sorted(set(section8)),
+                    sorted(set(section9))]
             GLib.idle_add(self.create_index)
             GLib.idle_add(self.statusbar.hide)
             GLib.idle_add(self.menuitem_index.set_sensitive, True)
@@ -537,6 +541,7 @@ class GTKMan:
         self.liststore_section.append([7, _('Miscellanea (7)')])
         self.liststore_section.append(
             [8, _('System administration tools and deamons (8)')])
+        self.liststore_section.append([9, _('Kernel routines (9)')])
         self.combobox_section.set_active(0)
         # Menu items that need to be toggled
         self.menuitem_findnext = builder.get_object(
@@ -583,6 +588,7 @@ class GTKMan:
         self.liststore_index_section.append([7, _('Miscellanea (7)')])
         self.liststore_index_section.append(
             [8, _('System administration tools and deamons (8)')])
+        self.liststore_index_section.append([9, _('Kernel routines (9)')])
         self.combobox_index_section.set_active(0)
 
         #
