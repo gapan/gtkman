@@ -126,7 +126,7 @@ class GTKMan:
             width = self.config.getint('Window', 'width')
             height = self.config.getint('Window', 'height')
             self.window.set_default_size(width, height)
-        except (configparser.NoOptionError, configparser.NoSectionError):
+        except (configparser.Error, ValueError):
             try:
                 w = Gdk.get_default_root_window()
                 p = Gdk.atom_intern('_NET_WORKAREA')
@@ -147,7 +147,7 @@ class GTKMan:
             self.config.read(self.config_file)
             self.man_width = str(self.config.getint('man', 'width'))
             os.environ['MANWIDTH'] = self.man_width
-        except (configparser.NoOptionError, configparser.NoSectionError):
+        except (configparser.Error, ValueError):
             # Restrict man page width to 80 characters by default
             os.environ['MANWIDTH'] = '80'
 
@@ -231,7 +231,7 @@ class GTKMan:
             self.config.read(self.config_file)
             man_width = self.config.getint('man', 'width')
             self.spinbutton_width.set_value(man_width)
-        except (configparser.NoOptionError, configparser.NoSectionError):
+        except (configparser.Error, ValueError):
             # Restrict man page width to 80 characters by default
             self.spinbutton_width.set_value(80)
         self.dialog_prefs.show()
