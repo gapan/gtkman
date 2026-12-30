@@ -427,24 +427,20 @@ class GTKMan:
         self.aboutdialog.hide()
         return True
 
-    def on_treeview_index_row_activated(self, widget, path, view_column):
+    def open_selected_page(self):
+        model, treeiter = self.treeview_index.get_selection().get_selected()
+        # Keep the dialog open if nothing is selected
+        if treeiter is None:
+            return
         self.dialog_index.hide()
-        selected = self.treeview_index.get_selection()
-        self.liststore_index, iter = selected.get_selected()
-        section = self.liststore_index.get_value(iter, 0)
-        manpage = self.liststore_index.get_value(iter, 1)
-        self.open_page(section, manpage)
+        self.open_page(model.get_value(treeiter, 0),
+                       model.get_value(treeiter, 1))
+
+    def on_treeview_index_row_activated(self, widget, path, view_column):
+        self.open_selected_page()
 
     def on_button_index_open_clicked(self, widget):
-        self.dialog_index.hide()
-        selected = self.treeview_index.get_selection()
-        self.liststore_index, iter = selected.get_selected()
-        try:
-            section = self.liststore_index.get_value(iter, 0)
-            manpage = self.liststore_index.get_value(iter, 1)
-            self.open_page(section, manpage)
-        except TypeError:
-            pass
+        self.open_selected_page()
 
     def on_button_index_cancel_clicked(self, widget):
         self.dialog_index.hide()
