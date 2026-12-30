@@ -52,8 +52,9 @@ install:
 	sed -i "s|^package_locale_dir = '_not_set_'|package_locale_dir = '$(PACKAGE_LOCALE_DIR)'|" $(DESTDIR)/$(PREFIX)/bin/gtkman
 	install -D -m 644 src/gtkman.ui $(DESTDIR)/$(PREFIX)/share/gtkman/gtkman.ui
 	install -D -m 644 gtkman.desktop $(DESTDIR)/$(PREFIX)/share/applications/gtkman.desktop
-	[ -f man/gtkman.man ] && \
-		install -D -m 644 man/gtkman.man $(DESTDIR)/$(PREFIX)/share/man/man1/gtkman.1
+	if [ -f man/gtkman.man ]; then \
+		install -D -m 644 man/gtkman.man $(DESTDIR)/$(PREFIX)/share/man/man1/gtkman.1; \
+	fi
 	install -d -m 755 $(DESTDIR)/$(PREFIX)/share/icons/hicolor/scalable/apps/
 	install -m 644 icons/gtkman.svg $(DESTDIR)/$(PREFIX)/share/icons/hicolor/scalable/apps/
 	for i in 32 24 22 16; do \
