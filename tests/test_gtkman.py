@@ -199,6 +199,46 @@ class IndexTest(GTKManTestCase):
             self.create_pages('man1/printf.1.gz', 'man3/printf.3.gz'))
         self.assertEqual(self.rows(app), [(0, 'printf')])
 
+    def test_filter(self):
+        app = self.create_indexed_app(self.create_pages(
+            'man1/false.1', 'man1/ls.1', 'man1/lsattr.1', 'man3/Tools.3',
+            'man3/printf.3'))
+
+        def names(text, section=0):
+            app.entry_index_filter.set_text(text)
+            app.entry_index_filter.emit('search-changed')
+            return [row[1] for row in self.rows(app, section)]
+
+        # Names that start with the text go first
+        self.assertEqual(names('ls'), ['ls', 'lsattr', 'Tools', 'false'])
+        self.assertEqual(names(' LS '), ['ls', 'lsattr', 'Tools', 'false'])
+        self.assertEqual(names('ls', 3), ['Tools'])
+        self.assertEqual(names('nothing'), [])
+        self.assertEqual(len(names('')), 5)
+
+    def test_filter_is_applied_while_typing(self):
+        app = self.create_indexed_app(
+            self.create_pages('man1/ls.1', 'man1/printf.1'))
+        app.entry_index_filter.set_text('ls')
+        self.wait_for(lambda: len(app.liststore_index) == 1)
+        # Typing in the list still searches the names
+        self.assertEqual(app.treeview_index.get_search_column(), 1)
+
+    def test_filter_enter_opens_page(self):
+        app = self.create_indexed_app(
+            self.create_pages('man1/false.1', 'man1/ls.1', 'man1/lsattr.1'))
+        app.dialog_index.show()
+        app.entry_index_filter.set_text('nothing')
+        app.entry_index_filter.activate()
+        self.assertTrue(app.dialog_index.get_visible())
+        self.assertEqual(self.man_calls(), [])
+        app.entry_index_filter.set_text('ls')
+        app.entry_index_filter.activate()
+        self.assertFalse(app.dialog_index.get_visible())
+        app.treeview_index.get_selection().select_path(1)
+        app.entry_index_filter.activate()
+        self.assertEqual(self.man_calls(), ['-- ls', '-- lsattr'])
+
     def test_compression(self):
         app = self.create_indexed_app(self.create_pages(
             'man1/a.1', 'man1/b.1.gz', 'man1/c.1.xz', 'man1/d.1.bz2',

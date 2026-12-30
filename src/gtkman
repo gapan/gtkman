@@ -90,6 +90,7 @@ class GTKMan:
     win_height = 0
     win_width = 0
     find_text = ''
+    index_filter = ''
 
     @threaded
     def manpagelists(self):
@@ -483,7 +484,6 @@ class GTKMan:
         return True
 
     def create_index(self):
-        self.liststore_index.clear()
         req_section = self.combobox_index_section.get_active()
         manpagelist = []
         manpagenamelist = []
@@ -497,13 +497,44 @@ class GTKMan:
         else:
             for i in self.section_lists[req_section - 1]:
                 manpagelist.append([req_section, i])
+        text = self.entry_index_filter.get_text().strip().lower()
+        self.index_filter = text
+        if text != '':
+            manpagelist = [i for i in manpagelist if text in i[1].lower()]
+            # Names that start with the text go first
+            manpagelist.sort(key=lambda i: not i[1].lower().startswith(text))
+        # Filling the list is a lot faster when it's not connected to the view
+        self.treeview_index.set_model(None)
+        self.liststore_index.clear()
         for i in manpagelist:
-            self.liststore_index.append(i)
+            self.liststore_index.insert_with_valuesv(-1, [0, 1], i)
+        self.treeview_index.set_model(self.liststore_index)
+        # This is reset when the model changes
+        self.treeview_index.set_search_column(1)
 
     def on_combobox_index_section_changed(self, widget):
         self.create_index()
 
+    def update_index_filter(self):
+        text = self.entry_index_filter.get_text().strip().lower()
+        if text != self.index_filter:
+            self.create_index()
+
+    def on_entry_index_filter_search_changed(self, widget):
+        # This is called after a short delay, not for every key press
+        self.update_index_filter()
+
+    def on_entry_index_filter_activate(self, widget):
+        # Don't wait for the delay
+        self.update_index_filter()
+        # Open the first page in the list, unless another one is selected
+        selection = self.treeview_index.get_selection()
+        if selection.get_selected()[1] is None:
+            selection.select_path(0)
+        self.open_selected_page()
+
     def on_button_index_clicked(self, widget):
+        self.entry_index_filter.grab_focus()
         GLib.idle_add(self.dialog_index.show)
 
     def on_button_prefs_ok_clicked(self, widget):
@@ -632,6 +663,7 @@ class GTKMan:
         self.dialog_index = builder.get_object('dialog_index')
         self.button_index_open = builder.get_object('button_index_open')
         self.button_index_cancel = builder.get_object('button_index_cancel')
+        self.entry_index_filter = builder.get_object('entry_index_filter')
         self.treeview_index = builder.get_object('treeview_index')
         self.liststore_index = builder.get_object('liststore_index')
 
