@@ -1,183 +1,209 @@
 # SOME DESCRIPTIVE TITLE.
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the PACKAGE package.
-# 
+#
 # Translators:
 msgid ""
 msgstr ""
 "Project-Id-Version: Salix\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-04-27 20:21+0300\n"
+"POT-Creation-Date: 2026-12-30 03:26+0200\n"
 "PO-Revision-Date: 2011-02-17 11:03+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: Italian (Italy) (http://app.transifex.com/gapan/salix/language/it_IT/)\n"
+"Language-Team: Italian (Italy) (http://app.transifex.com/gapan/salix/"
+"language/it_IT/)\n"
+"Language: it_IT\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Language: it_IT\n"
-"Plural-Forms: nplurals=3; plural=n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
+"Plural-Forms: nplurals=3; plural=n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? "
+"1 : 2;\n"
 
-#: src/gtkman.ui:39
-msgid "Manual page viewer"
-msgstr ""
-
-#: src/gtkman.ui:57
-msgid "_File"
-msgstr ""
-
-#: src/gtkman.ui:67
-msgid "New"
-msgstr ""
-
-#: src/gtkman.ui:78 src/gtkman.ui:212
-msgid "Index"
-msgstr ""
-
-#: src/gtkman.ui:94
-msgid "Quit"
-msgstr ""
-
-#: src/gtkman.ui:108
-msgid "_Edit"
-msgstr ""
-
-#: src/gtkman.ui:118 src/gtkman.ui:1410
-msgid "Preferences"
-msgstr ""
-
-#: src/gtkman.ui:131
-msgid "_Search"
-msgstr ""
-
-#: src/gtkman.ui:141 src/gtkman.ui:1088 src/gtkman.ui:1125
-msgid "Find"
-msgstr ""
-
-#: src/gtkman.ui:152
-msgid "Find Next"
-msgstr ""
-
-#: src/gtkman.ui:163
-msgid "Find Previous"
-msgstr ""
-
-#: src/gtkman.ui:177
-msgid "_Help"
-msgstr ""
+#: src/gtkman.ui:415 gtkman.desktop.in.h:2
+msgid "A simple GTK+3 manual page viewer"
+msgstr "Un semplice visualizzatore di pagine di manuale che usa GTK+3"
 
 #: src/gtkman.ui:187
 msgid "About"
-msgstr ""
+msgstr "Informazioni"
 
-#: src/gtkman.ui:244
-msgid "Manual page:"
-msgstr ""
-
-#: src/gtkman.ui:277 src/gtkman.ui:1323
-msgid "Section:"
-msgstr ""
-
-#: src/gtkman.ui:350
-msgid "Creating manual page index..."
-msgstr ""
-
-#: src/gtkman.ui:381 gtkman.desktop.in.h:2
-msgid "A simple GTK+3 manual page viewer"
-msgstr ""
-
-#: src/gtkman.ui:1059
-msgid "translator-credits"
-msgstr "traduttore-crediti"
-
-#: src/gtkman.ui:1111 src/gtkman.ui:1268
-msgid "Cancel"
-msgstr ""
-
-#: src/gtkman.ui:1162
-msgid "Find what:"
-msgstr ""
-
-#: src/gtkman.ui:1212
-msgid "Match case"
-msgstr ""
-
-#: src/gtkman.ui:1245
-msgid "Manual page index"
-msgstr ""
-
-#: src/gtkman.ui:1284
-msgid "Open"
-msgstr ""
-
-#: src/gtkman.ui:1481
-msgid "Manpage width (in characters):"
-msgstr ""
-
-#: src/gtkman:104
-msgid "ERROR: Couldn't build index."
-msgstr ""
-
-#: src/gtkman:116
-msgid "ERROR: man command not found."
-msgstr ""
-
-#: src/gtkman:167
-#, python-format
-msgid "No manual page found for \"%(name)s\""
-msgstr ""
-
-#: src/gtkman:215
-msgid "USAGE:"
-msgstr ""
-
-#: src/gtkman:216
-msgid "[OPTIONS] [[section] manpage]"
-msgstr ""
-
-#: src/gtkman:218
-msgid "OPTIONS:"
-msgstr ""
-
-#: src/gtkman:219
-msgid "this help message"
-msgstr ""
-
-#: src/gtkman:500 src/gtkman:545
+#: src/gtkman:847 src/gtkman:897
 msgid "Any"
-msgstr ""
+msgstr "Qualsiasi"
 
-#: src/gtkman:501 src/gtkman:546
-msgid "User commands (1)"
-msgstr ""
+#: src/gtkman.ui:212 src/gtkman.ui:213
+msgid "Back"
+msgstr "Indietro"
 
-#: src/gtkman:502 src/gtkman:547
-msgid "System calls (2)"
-msgstr ""
-
-#: src/gtkman:503 src/gtkman:548
+#: src/gtkman:850 src/gtkman:900
 msgid "C library functions (3)"
-msgstr ""
+msgstr "Funzioni di libreria C (3)"
 
-#: src/gtkman:504 src/gtkman:550
+#: src/gtkman.ui:1145 src/gtkman.ui:1315
+msgid "Cancel"
+msgstr "Annulla"
+
+#: src/gtkman.ui:384
+msgid "Creating manual page index..."
+msgstr "Creazione dell'indice delle pagine di manuale..."
+
+#: src/gtkman:851 src/gtkman:902
 msgid "Devices and special files (4)"
-msgstr ""
+msgstr "Dispositivi e file speciali (4)"
 
-#: src/gtkman:506 src/gtkman:552
+#: src/gtkman:278
+msgid "ERROR: Couldn't build index."
+msgstr "ERRORE: impossibile creare l'indice."
+
+#: src/gtkman:294 src/gtkman:344
+msgid "ERROR: man command not found."
+msgstr "ERRORE: impossibile trovare il comando man."
+
+#: src/gtkman:853 src/gtkman:904
 msgid "File formats and conventions (5)"
-msgstr ""
+msgstr "Formati di file e convenzioni (5)"
 
-#: src/gtkman:507 src/gtkman:553
-msgid "Games et al. (6)"
-msgstr ""
+#: src/gtkman.ui:1413
+msgid "Filter:"
+msgstr "Filtro:"
 
-#: src/gtkman:508 src/gtkman:554
-msgid "Miscellanea (7)"
-msgstr ""
+#: src/gtkman.ui:141 src/gtkman.ui:1122 src/gtkman.ui:1159
+msgid "Find"
+msgstr "Trova"
 
-#: src/gtkman:510 src/gtkman:556
-msgid "System administration tools and daemons (8)"
-msgstr ""
+#: src/gtkman.ui:152
+msgid "Find Next"
+msgstr "Trova successivo"
+
+#: src/gtkman.ui:163
+msgid "Find Previous"
+msgstr "Trova precedente"
+
+#: src/gtkman.ui:1196
+msgid "Find what:"
+msgstr "Trova:"
+
+#: src/gtkman.ui:228 src/gtkman.ui:229
+msgid "Forward"
+msgstr "Avanti"
 
 #: gtkman.desktop.in.h:1
 msgid "GTKMan Manual Page Viewer"
+msgstr "GTKMan Visualizzatore di pagine di manuale"
+
+#: src/gtkman:854 src/gtkman:905
+msgid "Games et al. (6)"
+msgstr "Giochi e altro (6)"
+
+#: src/gtkman.ui:78 src/gtkman.ui:244
+msgid "Index"
+msgstr "Indice"
+
+#: src/gtkman:858 src/gtkman:909
+msgid "Kernel routines (9)"
+msgstr "Routine del kernel (9)"
+
+#: src/gtkman.ui:1569
+msgid "Manpage width (in characters):"
+msgstr "Larghezza della pagina di manuale (in caratteri):"
+
+#: src/gtkman.ui:1292
+msgid "Manual page index"
+msgstr "Indice delle pagine di manuale"
+
+#: src/gtkman.ui:39
+msgid "Manual page viewer"
+msgstr "Visualizzatore di pagine di manuale"
+
+#: src/gtkman.ui:276
+msgid "Manual page:"
+msgstr "Pagina di manuale:"
+
+#: src/gtkman.ui:1259
+msgid "Match case"
+msgstr "Maiuscole/minuscole"
+
+#: src/gtkman:855 src/gtkman:906
+msgid "Miscellanea (7)"
+msgstr "Miscellanea (7)"
+
+#: src/gtkman.ui:67
+msgid "New"
+msgstr "Nuovo"
+
+#: src/gtkman:346
+#, python-format
+msgid "No manual page found for \"%(name)s\""
+msgstr "Non è stata trovata la pagina di manuale per \"%(name)s\""
+
+#: src/gtkman:173
+msgid "OPTIONS:"
+msgstr "OPZIONI:"
+
+#: src/gtkman.ui:1331
+msgid "Open"
+msgstr "Apri"
+
+#: src/gtkman.ui:118 src/gtkman.ui:1498
+msgid "Preferences"
+msgstr "Preferenze"
+
+#: src/gtkman.ui:94
+msgid "Quit"
+msgstr "Esci"
+
+#: src/gtkman.ui:309 src/gtkman.ui:1370
+msgid "Section:"
+msgstr "Sezione:"
+
+#: src/gtkman:857 src/gtkman:908
+msgid "System administration tools and daemons (8)"
+msgstr "Strumenti di amministrazione di sistema e demoni (8)"
+
+#: src/gtkman:849 src/gtkman:899
+msgid "System calls (2)"
+msgstr "Chiamate di sistema (2)"
+
+#: src/gtkman:860 src/gtkman:911
+msgid "Tcl/Tk commands (n)"
+msgstr "Comandi Tcl/Tk (n)"
+
+#: src/gtkman.ui:1230
+msgid "Text not found"
+msgstr "Testo non trovato"
+
+#: src/gtkman:170
+msgid "USAGE:"
+msgstr "UTILIZZO:"
+
+#: src/gtkman:848 src/gtkman:898
+msgid "User commands (1)"
+msgstr "Comandi utente (1)"
+
+#: src/gtkman:171
+msgid "[OPTIONS] [[section] manpage]"
+msgstr "[OPZIONI] [[sezione] pagina]"
+
+#: src/gtkman.ui:108
+msgid "_Edit"
+msgstr "_Modifica"
+
+#: src/gtkman.ui:57
+msgid "_File"
+msgstr "_File"
+
+#: src/gtkman.ui:177
+msgid "_Help"
+msgstr "_Aiuto"
+
+#: src/gtkman.ui:131
+msgid "_Search"
+msgstr "_Cerca"
+
+#: src/gtkman:174
+msgid "this help message"
+msgstr "questo messaggio di aiuto"
+
+#: src/gtkman.ui:1093
+msgid "translator-credits"
 msgstr ""

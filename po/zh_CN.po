@@ -1,7 +1,7 @@
 # SOME DESCRIPTIVE TITLE.
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the PACKAGE package.
-# 
+#
 # Translators:
 # di yuan, 2023
 # di yuan, 2023
@@ -9,49 +9,66 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Salix\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-04-27 20:21+0300\n"
+"POT-Creation-Date: 2026-12-30 03:26+0200\n"
 "PO-Revision-Date: 2011-02-17 11:03+0000\n"
 "Last-Translator: di yuan, 2023\n"
-"Language-Team: Chinese (China) (http://app.transifex.com/gapan/salix/language/zh_CN/)\n"
+"Language-Team: Chinese (China) (http://app.transifex.com/gapan/salix/"
+"language/zh_CN/)\n"
+"Language: zh_CN\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Language: zh_CN\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: src/gtkman.ui:39
-msgid "Manual page viewer"
-msgstr "帮助文档查看器"
+#: src/gtkman.ui:415 gtkman.desktop.in.h:2
+msgid "A simple GTK+3 manual page viewer"
+msgstr "一个基于 GTK+3 的简单的帮助文档查看器"
 
-#: src/gtkman.ui:57
-msgid "_File"
-msgstr "选择文件"
+#: src/gtkman.ui:187
+msgid "About"
+msgstr "关于"
 
-#: src/gtkman.ui:67
-msgid "New"
-msgstr "新建文件"
+#: src/gtkman:847 src/gtkman:897
+msgid "Any"
+msgstr "任意"
 
-#: src/gtkman.ui:78 src/gtkman.ui:212
-msgid "Index"
-msgstr "目录"
+#: src/gtkman.ui:212 src/gtkman.ui:213
+msgid "Back"
+msgstr "后退"
 
-#: src/gtkman.ui:94
-msgid "Quit"
-msgstr "退出"
+#: src/gtkman:850 src/gtkman:900
+msgid "C library functions (3)"
+msgstr "C库函数（3）"
 
-#: src/gtkman.ui:108
-msgid "_Edit"
-msgstr "编辑文件"
+#: src/gtkman.ui:1145 src/gtkman.ui:1315
+msgid "Cancel"
+msgstr "取消"
 
-#: src/gtkman.ui:118 src/gtkman.ui:1410
-msgid "Preferences"
-msgstr "偏好设置"
+#: src/gtkman.ui:384
+msgid "Creating manual page index..."
+msgstr "创建手册页目录......"
 
-#: src/gtkman.ui:131
-msgid "_Search"
-msgstr "搜索文件"
+#: src/gtkman:851 src/gtkman:902
+msgid "Devices and special files (4)"
+msgstr "设备和特殊文件（4）"
 
-#: src/gtkman.ui:141 src/gtkman.ui:1088 src/gtkman.ui:1125
+#: src/gtkman:278
+msgid "ERROR: Couldn't build index."
+msgstr "错误：无法创建目录。"
+
+#: src/gtkman:294 src/gtkman:344
+msgid "ERROR: man command not found."
+msgstr "错误：未找到 man 命令。"
+
+#: src/gtkman:853 src/gtkman:904
+msgid "File formats and conventions (5)"
+msgstr "文件格式与规范（5）"
+
+#: src/gtkman.ui:1413
+msgid "Filter:"
+msgstr "过滤器："
+
+#: src/gtkman.ui:141 src/gtkman.ui:1122 src/gtkman.ui:1159
 msgid "Find"
 msgstr "查找"
 
@@ -63,123 +80,131 @@ msgstr "查找下一项"
 msgid "Find Previous"
 msgstr "查找上一项"
 
-#: src/gtkman.ui:177
-msgid "_Help"
-msgstr "帮助文档"
-
-#: src/gtkman.ui:187
-msgid "About"
-msgstr "关于"
-
-#: src/gtkman.ui:244
-msgid "Manual page:"
-msgstr "手册页："
-
-#: src/gtkman.ui:277 src/gtkman.ui:1323
-msgid "Section:"
-msgstr "章节："
-
-#: src/gtkman.ui:350
-msgid "Creating manual page index..."
-msgstr "创建手册页目录......"
-
-#: src/gtkman.ui:381 gtkman.desktop.in.h:2
-msgid "A simple GTK+3 manual page viewer"
-msgstr "一个基于 GTK+3 的简单的帮助文档查看器"
-
-#: src/gtkman.ui:1059
-msgid "translator-credits"
-msgstr "翻译致谢"
-
-#: src/gtkman.ui:1111 src/gtkman.ui:1268
-msgid "Cancel"
-msgstr "取消"
-
-#: src/gtkman.ui:1162
+#: src/gtkman.ui:1196
 msgid "Find what:"
-msgstr "查找......:"
+msgstr "查找内容："
 
-#: src/gtkman.ui:1212
-msgid "Match case"
-msgstr "匹配的结果"
-
-#: src/gtkman.ui:1245
-msgid "Manual page index"
-msgstr "手册页目录"
-
-#: src/gtkman.ui:1284
-msgid "Open"
-msgstr "打开"
-
-#: src/gtkman.ui:1481
-msgid "Manpage width (in characters):"
-msgstr "手册页大小（以字符为单位）："
-
-#: src/gtkman:104
-msgid "ERROR: Couldn't build index."
-msgstr "错误：无法创建目录。"
-
-#: src/gtkman:116
-msgid "ERROR: man command not found."
-msgstr "错误：手册命令未找到。"
-
-#: src/gtkman:167
-#, python-format
-msgid "No manual page found for \"%(name)s\""
-msgstr "手册页中没有名为\"%(name)s\"的页"
-
-#: src/gtkman:215
-msgid "USAGE:"
-msgstr "用法："
-
-#: src/gtkman:216
-msgid "[OPTIONS] [[section] manpage]"
-msgstr "[选项] [[章节] 手册页]"
-
-#: src/gtkman:218
-msgid "OPTIONS:"
-msgstr "选项："
-
-#: src/gtkman:219
-msgid "this help message"
-msgstr "此条帮助信息"
-
-#: src/gtkman:500 src/gtkman:545
-msgid "Any"
-msgstr "其他"
-
-#: src/gtkman:501 src/gtkman:546
-msgid "User commands (1)"
-msgstr "用户命令（1）"
-
-#: src/gtkman:502 src/gtkman:547
-msgid "System calls (2)"
-msgstr "系统调用（2）"
-
-#: src/gtkman:503 src/gtkman:548
-msgid "C library functions (3)"
-msgstr "C库函数（3）"
-
-#: src/gtkman:504 src/gtkman:550
-msgid "Devices and special files (4)"
-msgstr "设备和指定文件（4）"
-
-#: src/gtkman:506 src/gtkman:552
-msgid "File formats and conventions (5)"
-msgstr "文件格式与规范（5）"
-
-#: src/gtkman:507 src/gtkman:553
-msgid "Games et al. (6)"
-msgstr "游戏及其他功能（6）"
-
-#: src/gtkman:508 src/gtkman:554
-msgid "Miscellanea (7)"
-msgstr "其余杂项（7）"
-
-#: src/gtkman:510 src/gtkman:556
-msgid "System administration tools and daemons (8)"
-msgstr "系统管理工具和后台守护进程（8）"
+#: src/gtkman.ui:228 src/gtkman.ui:229
+msgid "Forward"
+msgstr "前进"
 
 #: gtkman.desktop.in.h:1
 msgid "GTKMan Manual Page Viewer"
 msgstr "GTKMan 帮助文档查看器"
+
+#: src/gtkman:854 src/gtkman:905
+msgid "Games et al. (6)"
+msgstr "游戏及其他功能（6）"
+
+#: src/gtkman.ui:78 src/gtkman.ui:244
+msgid "Index"
+msgstr "目录"
+
+#: src/gtkman:858 src/gtkman:909
+msgid "Kernel routines (9)"
+msgstr "内核例程（9）"
+
+#: src/gtkman.ui:1569
+msgid "Manpage width (in characters):"
+msgstr "手册页宽度（以字符为单位）："
+
+#: src/gtkman.ui:1292
+msgid "Manual page index"
+msgstr "手册页目录"
+
+#: src/gtkman.ui:39
+msgid "Manual page viewer"
+msgstr "帮助文档查看器"
+
+#: src/gtkman.ui:276
+msgid "Manual page:"
+msgstr "手册页："
+
+#: src/gtkman.ui:1259
+msgid "Match case"
+msgstr "区分大小写"
+
+#: src/gtkman:855 src/gtkman:906
+msgid "Miscellanea (7)"
+msgstr "其余杂项（7）"
+
+#: src/gtkman.ui:67
+msgid "New"
+msgstr "新建"
+
+#: src/gtkman:346
+#, python-format
+msgid "No manual page found for \"%(name)s\""
+msgstr "手册页中没有名为\"%(name)s\"的页"
+
+#: src/gtkman:173
+msgid "OPTIONS:"
+msgstr "选项："
+
+#: src/gtkman.ui:1331
+msgid "Open"
+msgstr "打开"
+
+#: src/gtkman.ui:118 src/gtkman.ui:1498
+msgid "Preferences"
+msgstr "偏好设置"
+
+#: src/gtkman.ui:94
+msgid "Quit"
+msgstr "退出"
+
+#: src/gtkman.ui:309 src/gtkman.ui:1370
+msgid "Section:"
+msgstr "章节："
+
+#: src/gtkman:857 src/gtkman:908
+msgid "System administration tools and daemons (8)"
+msgstr "系统管理工具和后台守护进程（8）"
+
+#: src/gtkman:849 src/gtkman:899
+msgid "System calls (2)"
+msgstr "系统调用（2）"
+
+#: src/gtkman:860 src/gtkman:911
+msgid "Tcl/Tk commands (n)"
+msgstr "Tcl/Tk命令（n）"
+
+#: src/gtkman.ui:1230
+msgid "Text not found"
+msgstr "未找到文本"
+
+#: src/gtkman:170
+msgid "USAGE:"
+msgstr "用法："
+
+#: src/gtkman:848 src/gtkman:898
+msgid "User commands (1)"
+msgstr "用户命令（1）"
+
+#: src/gtkman:171
+msgid "[OPTIONS] [[section] manpage]"
+msgstr "[选项] [[章节] 手册页]"
+
+#: src/gtkman.ui:108
+msgid "_Edit"
+msgstr "编辑(_E)"
+
+#: src/gtkman.ui:57
+msgid "_File"
+msgstr "文件(_F)"
+
+#: src/gtkman.ui:177
+msgid "_Help"
+msgstr "帮助(_H)"
+
+#: src/gtkman.ui:131
+msgid "_Search"
+msgstr "搜索(_S)"
+
+#: src/gtkman:174
+msgid "this help message"
+msgstr "此条帮助信息"
+
+#: src/gtkman.ui:1093
+msgid "translator-credits"
+msgstr ""

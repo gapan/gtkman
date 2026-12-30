@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Salix\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2015-09-24 23:42+0300\n"
+"POT-Creation-Date: 2026-12-30 03:26+0200\n"
 "PO-Revision-Date: 2015-09-24 20:42+0000\n"
 "Last-Translator: gapan <vlahavas@gmail.com>\n"
 "Language-Team: Swedish (Sweden) (http://www.transifex.com/gapan/salix/"
@@ -19,143 +19,200 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: src/gtkman.glade:17 gtkman.desktop.in.h:2
+#: src/gtkman.ui:415 gtkman.desktop.in.h:2
 msgid "A simple GTK+3 manual page viewer"
-msgstr "En enkel GTK+3 läsare för manualsidor"
+msgstr "En enkel GTK+3-läsare för manualsidor"
 
-#: src/gtkman:493 src/gtkman:538
+#: src/gtkman.ui:187
+msgid "About"
+msgstr "Om"
+
+#: src/gtkman:847 src/gtkman:897
 msgid "Any"
 msgstr "Alla"
 
-#: src/gtkman:496 src/gtkman:541
+#: src/gtkman.ui:212 src/gtkman.ui:213
+msgid "Back"
+msgstr "Bakåt"
+
+#: src/gtkman:850 src/gtkman:900
 msgid "C library functions (3)"
-msgstr "C-biblioteket funktioner (3)"
+msgstr "C-biblioteksfunktioner (3)"
 
-#: src/gtkman.glade:1500
-msgid "Creating index"
-msgstr "Skapar index"
+#: src/gtkman.ui:1145 src/gtkman.ui:1315
+msgid "Cancel"
+msgstr "Avbryt"
 
-#: src/gtkman.glade:1520
+#: src/gtkman.ui:384
 msgid "Creating manual page index..."
-msgstr "Skapar manual sidindex"
+msgstr "Skapar index över manualsidor..."
 
-#: src/gtkman:497 src/gtkman:543
+#: src/gtkman:851 src/gtkman:902
 msgid "Devices and special files (4)"
 msgstr "Enheter och särskilda filer (4)"
 
-#: src/gtkman:499 src/gtkman:545
+#: src/gtkman:278
+msgid "ERROR: Couldn't build index."
+msgstr "FEL: Kunde inte bygga index."
+
+#: src/gtkman:294 src/gtkman:344
+msgid "ERROR: man command not found."
+msgstr "FEL: Kommandot man hittades inte."
+
+#: src/gtkman:853 src/gtkman:904
 msgid "File formats and conventions (5)"
 msgstr "Filformat och konventioner (5)"
 
-#: src/gtkman.glade:730
+#: src/gtkman.ui:1413
+msgid "Filter:"
+msgstr "Filter:"
+
+#: src/gtkman.ui:141 src/gtkman.ui:1122 src/gtkman.ui:1159
 msgid "Find"
 msgstr "Sök"
 
-#: src/gtkman.glade:1268
-msgid "Find _Next"
-msgstr "Hitta _Nästa"
+#: src/gtkman.ui:152
+msgid "Find Next"
+msgstr "Hitta nästa"
 
-#: src/gtkman.glade:1281
-msgid "Find _Previous"
-msgstr "Hitta _Föregående"
+#: src/gtkman.ui:163
+msgid "Find Previous"
+msgstr "Hitta föregående"
 
-#: src/gtkman.glade:804
+#: src/gtkman.ui:1196
 msgid "Find what:"
 msgstr "Sök efter:"
 
+#: src/gtkman.ui:228 src/gtkman.ui:229
+msgid "Forward"
+msgstr "Framåt"
+
 #: gtkman.desktop.in.h:1
 msgid "GTKMan Manual Page Viewer"
-msgstr "GTKMan Manual visare"
+msgstr "GTKMan manualsidevisare"
 
-#: src/gtkman:500 src/gtkman:546
+#: src/gtkman:854 src/gtkman:905
 msgid "Games et al. (6)"
 msgstr "Spel (6)"
 
-#: src/gtkman.glade:1337
+#: src/gtkman.ui:78 src/gtkman.ui:244
 msgid "Index"
 msgstr "Index"
 
-#: src/gtkman.glade:1102
+#: src/gtkman:858 src/gtkman:909
+msgid "Kernel routines (9)"
+msgstr "Kärnrutiner (9)"
+
+#: src/gtkman.ui:1569
 msgid "Manpage width (in characters):"
-msgstr ""
+msgstr "Manualsidans bredd (i antal tecken):"
 
-#: src/gtkman.glade:868
+#: src/gtkman.ui:1292
 msgid "Manual page index"
-msgstr "Manual sidindex"
+msgstr "Index över manualsidor"
 
-#: src/gtkman.glade:1156
+#: src/gtkman.ui:39
 msgid "Manual page viewer"
 msgstr "Manualsidevisare"
 
-#: src/gtkman.glade:1368
+#: src/gtkman.ui:276
 msgid "Manual page:"
-msgstr "Manual sida:"
+msgstr "Manualsida:"
 
-#: src/gtkman.glade:838
+#: src/gtkman.ui:1259
 msgid "Match case"
 msgstr "Gör skillnad mellan versaler och gemener"
 
-#: src/gtkman:501 src/gtkman:547
+#: src/gtkman:855 src/gtkman:906
 msgid "Miscellanea (7)"
 msgstr "Övrigt (7)"
 
-#: src/gtkman:156
+#: src/gtkman.ui:67
+msgid "New"
+msgstr "Ny"
+
+#: src/gtkman:346
 #, python-format
 msgid "No manual page found for \"%(name)s\""
-msgstr "Ingen handboks sida hittades för \" %(name)s \""
+msgstr "Ingen manualsida hittades för \"%(name)s\""
 
-#: src/gtkman:201
+#: src/gtkman:173
 msgid "OPTIONS:"
-msgstr "ALTERNATIV:"
+msgstr "FLAGGOR:"
 
-#: src/gtkman.glade:1034
+#: src/gtkman.ui:1331
+msgid "Open"
+msgstr "Öppna"
+
+#: src/gtkman.ui:118 src/gtkman.ui:1498
 msgid "Preferences"
-msgstr ""
+msgstr "Inställningar"
 
-#: src/gtkman.glade:946 src/gtkman.glade:1404
+#: src/gtkman.ui:94
+msgid "Quit"
+msgstr "Avsluta"
+
+#: src/gtkman.ui:309 src/gtkman.ui:1370
 msgid "Section:"
 msgstr "Avsnitt:"
 
-#: src/gtkman:503 src/gtkman:549
+#: src/gtkman:857 src/gtkman:908
 msgid "System administration tools and daemons (8)"
-msgstr "Verktyg för systemadministration och daemons (8)"
+msgstr "Verktyg för systemadministration och demoner (8)"
 
-#: src/gtkman:495 src/gtkman:540
+#: src/gtkman:849 src/gtkman:899
 msgid "System calls (2)"
-msgstr "System anrop (2)"
+msgstr "Systemanrop (2)"
 
-#: src/gtkman:198
+#: src/gtkman:860 src/gtkman:911
+msgid "Tcl/Tk commands (n)"
+msgstr "Tcl/Tk-kommandon (n)"
+
+#: src/gtkman.ui:1230
+msgid "Text not found"
+msgstr "Texten hittades inte"
+
+#: src/gtkman:170
 msgid "USAGE:"
 msgstr "ANVÄNDNING:"
 
-#: src/gtkman:494 src/gtkman:539
+#: src/gtkman:848 src/gtkman:898
 msgid "User commands (1)"
-msgstr "Användare kommandon (1)"
+msgstr "Användarkommandon (1)"
 
-#: src/gtkman:199
+#: src/gtkman:171
 msgid "[OPTIONS] [[section] manpage]"
-msgstr "[FLAGGOR] [[avsnitt] manpage]"
+msgstr "[FLAGGOR] [[avsnitt] manualsida]"
 
-#: src/gtkman.glade:1225
+#: src/gtkman.ui:108
 msgid "_Edit"
-msgstr ""
+msgstr "_Redigera"
 
-#: src/gtkman.glade:1172
+#: src/gtkman.ui:57
 msgid "_File"
 msgstr "_Arkiv"
 
-#: src/gtkman.glade:1300
+#: src/gtkman.ui:177
 msgid "_Help"
 msgstr "_Hjälp"
 
-#: src/gtkman.glade:1249
+#: src/gtkman.ui:131
 msgid "_Search"
 msgstr "_Sök"
 
-#: src/gtkman:202
+#: src/gtkman:174
 msgid "this help message"
-msgstr "detta hjälp meddelande"
+msgstr "detta hjälpmeddelande"
 
-#: src/gtkman.glade:695
+#: src/gtkman.ui:1093
 msgid "translator-credits"
 msgstr "Ingemar Karlsson <po@ingk.se>"
+
+#~ msgid "Creating index"
+#~ msgstr "Skapar index"
+
+#~ msgid "Find _Next"
+#~ msgstr "Hitta _Nästa"
+
+#~ msgid "Find _Previous"
+#~ msgstr "Hitta _Föregående"

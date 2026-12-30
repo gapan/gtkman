@@ -1,183 +1,208 @@
 # SOME DESCRIPTIVE TITLE.
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the PACKAGE package.
-# 
+#
 # Translators:
 msgid ""
 msgstr ""
 "Project-Id-Version: Salix\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-04-27 20:21+0300\n"
+"POT-Creation-Date: 2026-12-30 03:26+0200\n"
 "PO-Revision-Date: 2011-02-17 11:03+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: Norwegian Bokmål (http://app.transifex.com/gapan/salix/language/nb/)\n"
+"Language-Team: Norwegian Bokmål (http://app.transifex.com/gapan/salix/"
+"language/nb/)\n"
+"Language: nb\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Language: nb\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: src/gtkman.ui:415 gtkman.desktop.in.h:2
+msgid "A simple GTK+3 manual page viewer"
+msgstr "Et enkelt GTK+3-program for visning av manualsider"
+
+#: src/gtkman.ui:187
+msgid "About"
+msgstr "Om"
+
+#: src/gtkman:847 src/gtkman:897
+msgid "Any"
+msgstr "Alle"
+
+#: src/gtkman.ui:212 src/gtkman.ui:213
+msgid "Back"
+msgstr "Tilbake"
+
+#: src/gtkman:850 src/gtkman:900
+msgid "C library functions (3)"
+msgstr "C-bibliotekfunksjoner (3)"
+
+#: src/gtkman.ui:1145 src/gtkman.ui:1315
+msgid "Cancel"
+msgstr "Avbryt"
+
+#: src/gtkman.ui:384
+msgid "Creating manual page index..."
+msgstr "Lager indeks over manualsider..."
+
+#: src/gtkman:851 src/gtkman:902
+msgid "Devices and special files (4)"
+msgstr "Enheter og spesialfiler (4)"
+
+#: src/gtkman:278
+msgid "ERROR: Couldn't build index."
+msgstr "FEIL: Kunne ikke bygge indeksen."
+
+#: src/gtkman:294 src/gtkman:344
+msgid "ERROR: man command not found."
+msgstr "FEIL: Fant ikke man-kommandoen."
+
+#: src/gtkman:853 src/gtkman:904
+msgid "File formats and conventions (5)"
+msgstr "Filformater og konvensjoner (5)"
+
+#: src/gtkman.ui:1413
+msgid "Filter:"
+msgstr "Filter:"
+
+#: src/gtkman.ui:141 src/gtkman.ui:1122 src/gtkman.ui:1159
+msgid "Find"
+msgstr "Finn"
+
+#: src/gtkman.ui:152
+msgid "Find Next"
+msgstr "Finn neste"
+
+#: src/gtkman.ui:163
+msgid "Find Previous"
+msgstr "Finn forrige"
+
+#: src/gtkman.ui:1196
+msgid "Find what:"
+msgstr "Søk etter:"
+
+#: src/gtkman.ui:228 src/gtkman.ui:229
+msgid "Forward"
+msgstr "Fremover"
+
+#: gtkman.desktop.in.h:1
+msgid "GTKMan Manual Page Viewer"
+msgstr "GTKMan manualsidevisning"
+
+#: src/gtkman:854 src/gtkman:905
+msgid "Games et al. (6)"
+msgstr "Spill o.l. (6)"
+
+#: src/gtkman.ui:78 src/gtkman.ui:244
+msgid "Index"
+msgstr "Indeks"
+
+#: src/gtkman:858 src/gtkman:909
+msgid "Kernel routines (9)"
+msgstr "Kjernerutiner (9)"
+
+#: src/gtkman.ui:1569
+msgid "Manpage width (in characters):"
+msgstr "Bredde på manualsiden (i tegn):"
+
+#: src/gtkman.ui:1292
+msgid "Manual page index"
+msgstr "Indeks over manualsider"
 
 #: src/gtkman.ui:39
 msgid "Manual page viewer"
-msgstr ""
+msgstr "Visning av manualsider"
 
-#: src/gtkman.ui:57
-msgid "_File"
-msgstr ""
+#: src/gtkman.ui:276
+msgid "Manual page:"
+msgstr "Manualside:"
+
+#: src/gtkman.ui:1259
+msgid "Match case"
+msgstr "Skill mellom store og små bokstaver"
+
+#: src/gtkman:855 src/gtkman:906
+msgid "Miscellanea (7)"
+msgstr "Diverse (7)"
 
 #: src/gtkman.ui:67
 msgid "New"
-msgstr ""
+msgstr "Ny"
 
-#: src/gtkman.ui:78 src/gtkman.ui:212
-msgid "Index"
-msgstr ""
+#: src/gtkman:346
+#, python-format
+msgid "No manual page found for \"%(name)s\""
+msgstr "Fant ingen manualside for «%(name)s»"
+
+#: src/gtkman:173
+msgid "OPTIONS:"
+msgstr "VALG:"
+
+#: src/gtkman.ui:1331
+msgid "Open"
+msgstr "Åpne"
+
+#: src/gtkman.ui:118 src/gtkman.ui:1498
+msgid "Preferences"
+msgstr "Brukervalg"
 
 #: src/gtkman.ui:94
 msgid "Quit"
 msgstr "Avslutt"
 
+#: src/gtkman.ui:309 src/gtkman.ui:1370
+msgid "Section:"
+msgstr "Seksjon:"
+
+#: src/gtkman:857 src/gtkman:908
+msgid "System administration tools and daemons (8)"
+msgstr "Verktøy og tjenester for systemadministrasjon (8)"
+
+#: src/gtkman:849 src/gtkman:899
+msgid "System calls (2)"
+msgstr "Systemkall (2)"
+
+#: src/gtkman:860 src/gtkman:911
+msgid "Tcl/Tk commands (n)"
+msgstr "Tcl/Tk-kommandoer (n)"
+
+#: src/gtkman.ui:1230
+msgid "Text not found"
+msgstr "Fant ikke teksten"
+
+#: src/gtkman:170
+msgid "USAGE:"
+msgstr "BRUK:"
+
+#: src/gtkman:848 src/gtkman:898
+msgid "User commands (1)"
+msgstr "Brukerkommandoer (1)"
+
+#: src/gtkman:171
+msgid "[OPTIONS] [[section] manpage]"
+msgstr "[VALG] [[seksjon] manualside]"
+
 #: src/gtkman.ui:108
 msgid "_Edit"
-msgstr ""
+msgstr "_Rediger"
 
-#: src/gtkman.ui:118 src/gtkman.ui:1410
-msgid "Preferences"
-msgstr ""
-
-#: src/gtkman.ui:131
-msgid "_Search"
-msgstr ""
-
-#: src/gtkman.ui:141 src/gtkman.ui:1088 src/gtkman.ui:1125
-msgid "Find"
-msgstr ""
-
-#: src/gtkman.ui:152
-msgid "Find Next"
-msgstr ""
-
-#: src/gtkman.ui:163
-msgid "Find Previous"
-msgstr ""
+#: src/gtkman.ui:57
+msgid "_File"
+msgstr "_Fil"
 
 #: src/gtkman.ui:177
 msgid "_Help"
-msgstr ""
+msgstr "_Hjelp"
 
-#: src/gtkman.ui:187
-msgid "About"
-msgstr ""
+#: src/gtkman.ui:131
+msgid "_Search"
+msgstr "_Søk"
 
-#: src/gtkman.ui:244
-msgid "Manual page:"
-msgstr ""
-
-#: src/gtkman.ui:277 src/gtkman.ui:1323
-msgid "Section:"
-msgstr ""
-
-#: src/gtkman.ui:350
-msgid "Creating manual page index..."
-msgstr ""
-
-#: src/gtkman.ui:381 gtkman.desktop.in.h:2
-msgid "A simple GTK+3 manual page viewer"
-msgstr ""
-
-#: src/gtkman.ui:1059
-msgid "translator-credits"
-msgstr ""
-
-#: src/gtkman.ui:1111 src/gtkman.ui:1268
-msgid "Cancel"
-msgstr "Avbryt"
-
-#: src/gtkman.ui:1162
-msgid "Find what:"
-msgstr ""
-
-#: src/gtkman.ui:1212
-msgid "Match case"
-msgstr ""
-
-#: src/gtkman.ui:1245
-msgid "Manual page index"
-msgstr ""
-
-#: src/gtkman.ui:1284
-msgid "Open"
-msgstr ""
-
-#: src/gtkman.ui:1481
-msgid "Manpage width (in characters):"
-msgstr ""
-
-#: src/gtkman:104
-msgid "ERROR: Couldn't build index."
-msgstr ""
-
-#: src/gtkman:116
-msgid "ERROR: man command not found."
-msgstr ""
-
-#: src/gtkman:167
-#, python-format
-msgid "No manual page found for \"%(name)s\""
-msgstr ""
-
-#: src/gtkman:215
-msgid "USAGE:"
-msgstr ""
-
-#: src/gtkman:216
-msgid "[OPTIONS] [[section] manpage]"
-msgstr ""
-
-#: src/gtkman:218
-msgid "OPTIONS:"
-msgstr ""
-
-#: src/gtkman:219
+#: src/gtkman:174
 msgid "this help message"
-msgstr ""
+msgstr "denne hjelpeteksten"
 
-#: src/gtkman:500 src/gtkman:545
-msgid "Any"
-msgstr ""
-
-#: src/gtkman:501 src/gtkman:546
-msgid "User commands (1)"
-msgstr ""
-
-#: src/gtkman:502 src/gtkman:547
-msgid "System calls (2)"
-msgstr ""
-
-#: src/gtkman:503 src/gtkman:548
-msgid "C library functions (3)"
-msgstr ""
-
-#: src/gtkman:504 src/gtkman:550
-msgid "Devices and special files (4)"
-msgstr ""
-
-#: src/gtkman:506 src/gtkman:552
-msgid "File formats and conventions (5)"
-msgstr ""
-
-#: src/gtkman:507 src/gtkman:553
-msgid "Games et al. (6)"
-msgstr ""
-
-#: src/gtkman:508 src/gtkman:554
-msgid "Miscellanea (7)"
-msgstr ""
-
-#: src/gtkman:510 src/gtkman:556
-msgid "System administration tools and daemons (8)"
-msgstr ""
-
-#: gtkman.desktop.in.h:1
-msgid "GTKMan Manual Page Viewer"
+#: src/gtkman.ui:1093
+msgid "translator-credits"
 msgstr ""

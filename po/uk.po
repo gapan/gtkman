@@ -1,184 +1,212 @@
 # SOME DESCRIPTIVE TITLE.
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the PACKAGE package.
-# 
+#
 # Translators:
 # Yarema aka Knedlyk <yupadmin@gmail.com>, 2011-2012,2015
 msgid ""
 msgstr ""
 "Project-Id-Version: Salix\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-04-27 20:21+0300\n"
+"POT-Creation-Date: 2026-12-30 03:26+0200\n"
 "PO-Revision-Date: 2011-02-17 11:03+0000\n"
 "Last-Translator: Yarema aka Knedlyk <yupadmin@gmail.com>, 2011-2012,2015\n"
-"Language-Team: Ukrainian (http://app.transifex.com/gapan/salix/language/uk/)\n"
+"Language-Team: Ukrainian (http://app.transifex.com/gapan/salix/language/"
+"uk/)\n"
+"Language: uk\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Language: uk\n"
-"Plural-Forms: nplurals=4; plural=(n % 1 == 0 && n % 10 == 1 && n % 100 != 11 ? 0 : n % 1 == 0 && n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 1 : n % 1 == 0 && (n % 10 ==0 || (n % 10 >=5 && n % 10 <=9) || (n % 100 >=11 && n % 100 <=14 )) ? 2: 3);\n"
+"Plural-Forms: nplurals=4; plural=(n % 1 == 0 && n % 10 == 1 && n % 100 != "
+"11 ? 0 : n % 1 == 0 && n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % "
+"100 > 14) ? 1 : n % 1 == 0 && (n % 10 ==0 || (n % 10 >=5 && n % 10 <=9) || "
+"(n % 100 >=11 && n % 100 <=14 )) ? 2: 3);\n"
 
-#: src/gtkman.ui:39
-msgid "Manual page viewer"
-msgstr "Переглядач сторінок допомоги"
+#: src/gtkman.ui:415 gtkman.desktop.in.h:2
+msgid "A simple GTK+3 manual page viewer"
+msgstr "Простий переглядач сторінок допомоги на GTK+3"
 
-#: src/gtkman.ui:57
-msgid "_File"
-msgstr "_Файл"
+#: src/gtkman.ui:187
+msgid "About"
+msgstr "Про програму"
 
-#: src/gtkman.ui:67
-msgid "New"
-msgstr ""
+#: src/gtkman:847 src/gtkman:897
+msgid "Any"
+msgstr "Будь-який"
 
-#: src/gtkman.ui:78 src/gtkman.ui:212
-msgid "Index"
-msgstr "Список"
+#: src/gtkman.ui:212 src/gtkman.ui:213
+msgid "Back"
+msgstr "Назад"
 
-#: src/gtkman.ui:94
-msgid "Quit"
-msgstr "Вийти"
+#: src/gtkman:850 src/gtkman:900
+msgid "C library functions (3)"
+msgstr "Функції бібліотеки C (3)"
 
-#: src/gtkman.ui:108
-msgid "_Edit"
-msgstr "_Редагувати"
+#: src/gtkman.ui:1145 src/gtkman.ui:1315
+msgid "Cancel"
+msgstr "Скасувати"
 
-#: src/gtkman.ui:118 src/gtkman.ui:1410
-msgid "Preferences"
-msgstr "Уподобання"
+#: src/gtkman.ui:384
+msgid "Creating manual page index..."
+msgstr "Створення списку сторінок допомоги..."
 
-#: src/gtkman.ui:131
-msgid "_Search"
-msgstr "_Пошук"
+#: src/gtkman:851 src/gtkman:902
+msgid "Devices and special files (4)"
+msgstr "Пристрої і спеціальні файли (4)"
 
-#: src/gtkman.ui:141 src/gtkman.ui:1088 src/gtkman.ui:1125
+#: src/gtkman:278
+msgid "ERROR: Couldn't build index."
+msgstr "ПОМИЛКА: не вдалося створити список."
+
+#: src/gtkman:294 src/gtkman:344
+msgid "ERROR: man command not found."
+msgstr "ПОМИЛКА: команду man не знайдено."
+
+#: src/gtkman:853 src/gtkman:904
+msgid "File formats and conventions (5)"
+msgstr "Формати файлів і домовленості (5)"
+
+#: src/gtkman.ui:1413
+msgid "Filter:"
+msgstr "Фільтр:"
+
+#: src/gtkman.ui:141 src/gtkman.ui:1122 src/gtkman.ui:1159
 msgid "Find"
 msgstr "Знайти"
 
 #: src/gtkman.ui:152
 msgid "Find Next"
-msgstr ""
+msgstr "Знайти далі"
 
 #: src/gtkman.ui:163
 msgid "Find Previous"
-msgstr ""
+msgstr "Знайти попереднє"
 
-#: src/gtkman.ui:177
-msgid "_Help"
-msgstr "Допомога"
-
-#: src/gtkman.ui:187
-msgid "About"
-msgstr ""
-
-#: src/gtkman.ui:244
-msgid "Manual page:"
-msgstr "Сторінка допомоги:"
-
-#: src/gtkman.ui:277 src/gtkman.ui:1323
-msgid "Section:"
-msgstr "Параграф:"
-
-#: src/gtkman.ui:350
-msgid "Creating manual page index..."
-msgstr "Створення списку сторінок допомоги..."
-
-#: src/gtkman.ui:381 gtkman.desktop.in.h:2
-msgid "A simple GTK+3 manual page viewer"
-msgstr ""
-
-#: src/gtkman.ui:1059
-msgid "translator-credits"
-msgstr "Yarema aka Knedlyk <yupadmin@gmail.com>"
-
-#: src/gtkman.ui:1111 src/gtkman.ui:1268
-msgid "Cancel"
-msgstr "Скасувати"
-
-#: src/gtkman.ui:1162
+#: src/gtkman.ui:1196
 msgid "Find what:"
-msgstr "Знайти що:"
+msgstr "Що знайти:"
 
-#: src/gtkman.ui:1212
-msgid "Match case"
-msgstr "З урахуванням регістру"
-
-#: src/gtkman.ui:1245
-msgid "Manual page index"
-msgstr "Список сторінок допомоги"
-
-#: src/gtkman.ui:1284
-msgid "Open"
-msgstr "Відкрити"
-
-#: src/gtkman.ui:1481
-msgid "Manpage width (in characters):"
-msgstr "Ширина сторінки допомоги (в символах):"
-
-#: src/gtkman:104
-msgid "ERROR: Couldn't build index."
-msgstr ""
-
-#: src/gtkman:116
-msgid "ERROR: man command not found."
-msgstr ""
-
-#: src/gtkman:167
-#, python-format
-msgid "No manual page found for \"%(name)s\""
-msgstr "Ні сторінці довідника знайдено \"%(name)s\""
-
-#: src/gtkman:215
-msgid "USAGE:"
-msgstr "ВИКОРИСТАННЯ:"
-
-#: src/gtkman:216
-msgid "[OPTIONS] [[section] manpage]"
-msgstr "[ОПЦІЇ][[параграф] сторінка допомоги]"
-
-#: src/gtkman:218
-msgid "OPTIONS:"
-msgstr "ОПЦІЇ:"
-
-#: src/gtkman:219
-msgid "this help message"
-msgstr "це повідомлення допомоги"
-
-#: src/gtkman:500 src/gtkman:545
-msgid "Any"
-msgstr "Будь-яке"
-
-#: src/gtkman:501 src/gtkman:546
-msgid "User commands (1)"
-msgstr "Команди користувача (1)"
-
-#: src/gtkman:502 src/gtkman:547
-msgid "System calls (2)"
-msgstr "Системні виклики (2)"
-
-#: src/gtkman:503 src/gtkman:548
-msgid "C library functions (3)"
-msgstr "Бібліотеки функцій С (3)"
-
-#: src/gtkman:504 src/gtkman:550
-msgid "Devices and special files (4)"
-msgstr "Пристрої і спеціальні файли (4)"
-
-#: src/gtkman:506 src/gtkman:552
-msgid "File formats and conventions (5)"
-msgstr "Формати файлів і конвенцій (5)"
-
-#: src/gtkman:507 src/gtkman:553
-msgid "Games et al. (6)"
-msgstr "Ігри та інше (6)"
-
-#: src/gtkman:508 src/gtkman:554
-msgid "Miscellanea (7)"
-msgstr "Різне (7)"
-
-#: src/gtkman:510 src/gtkman:556
-msgid "System administration tools and daemons (8)"
-msgstr "Засоби системного адміністрування і демони (8)"
+#: src/gtkman.ui:228 src/gtkman.ui:229
+msgid "Forward"
+msgstr "Вперед"
 
 #: gtkman.desktop.in.h:1
 msgid "GTKMan Manual Page Viewer"
 msgstr "Переглядач сторінок допомоги GTKMan"
+
+#: src/gtkman:854 src/gtkman:905
+msgid "Games et al. (6)"
+msgstr "Ігри та інше (6)"
+
+#: src/gtkman.ui:78 src/gtkman.ui:244
+msgid "Index"
+msgstr "Список"
+
+#: src/gtkman:858 src/gtkman:909
+msgid "Kernel routines (9)"
+msgstr "Процедури ядра (9)"
+
+#: src/gtkman.ui:1569
+msgid "Manpage width (in characters):"
+msgstr "Ширина сторінки допомоги (в символах):"
+
+#: src/gtkman.ui:1292
+msgid "Manual page index"
+msgstr "Список сторінок допомоги"
+
+#: src/gtkman.ui:39
+msgid "Manual page viewer"
+msgstr "Переглядач сторінок допомоги"
+
+#: src/gtkman.ui:276
+msgid "Manual page:"
+msgstr "Сторінка допомоги:"
+
+#: src/gtkman.ui:1259
+msgid "Match case"
+msgstr "З урахуванням регістру"
+
+#: src/gtkman:855 src/gtkman:906
+msgid "Miscellanea (7)"
+msgstr "Різне (7)"
+
+#: src/gtkman.ui:67
+msgid "New"
+msgstr "Створити"
+
+#: src/gtkman:346
+#, python-format
+msgid "No manual page found for \"%(name)s\""
+msgstr "Не знайдено сторінки допомоги для \"%(name)s\""
+
+#: src/gtkman:173
+msgid "OPTIONS:"
+msgstr "ОПЦІЇ:"
+
+#: src/gtkman.ui:1331
+msgid "Open"
+msgstr "Відкрити"
+
+#: src/gtkman.ui:118 src/gtkman.ui:1498
+msgid "Preferences"
+msgstr "Уподобання"
+
+#: src/gtkman.ui:94
+msgid "Quit"
+msgstr "Вийти"
+
+#: src/gtkman.ui:309 src/gtkman.ui:1370
+msgid "Section:"
+msgstr "Розділ:"
+
+#: src/gtkman:857 src/gtkman:908
+msgid "System administration tools and daemons (8)"
+msgstr "Засоби системного адміністрування і демони (8)"
+
+#: src/gtkman:849 src/gtkman:899
+msgid "System calls (2)"
+msgstr "Системні виклики (2)"
+
+#: src/gtkman:860 src/gtkman:911
+msgid "Tcl/Tk commands (n)"
+msgstr "Команди Tcl/Tk (n)"
+
+#: src/gtkman.ui:1230
+msgid "Text not found"
+msgstr "Текст не знайдено"
+
+#: src/gtkman:170
+msgid "USAGE:"
+msgstr "ВИКОРИСТАННЯ:"
+
+#: src/gtkman:848 src/gtkman:898
+msgid "User commands (1)"
+msgstr "Команди користувача (1)"
+
+#: src/gtkman:171
+msgid "[OPTIONS] [[section] manpage]"
+msgstr "[ОПЦІЇ] [[розділ] сторінка допомоги]"
+
+#: src/gtkman.ui:108
+msgid "_Edit"
+msgstr "_Редагувати"
+
+#: src/gtkman.ui:57
+msgid "_File"
+msgstr "_Файл"
+
+#: src/gtkman.ui:177
+msgid "_Help"
+msgstr "_Допомога"
+
+#: src/gtkman.ui:131
+msgid "_Search"
+msgstr "_Пошук"
+
+#: src/gtkman:174
+msgid "this help message"
+msgstr "це повідомлення допомоги"
+
+#: src/gtkman.ui:1093
+msgid "translator-credits"
+msgstr "Yarema aka Knedlyk <yupadmin@gmail.com>"

@@ -1,184 +1,210 @@
 # SOME DESCRIPTIVE TITLE.
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the PACKAGE package.
-# 
+#
 # Translators:
 # Gatis Kalniņš <>, 2014
 msgid ""
 msgstr ""
 "Project-Id-Version: Salix\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-04-27 20:21+0300\n"
+"POT-Creation-Date: 2026-12-30 03:26+0200\n"
 "PO-Revision-Date: 2011-02-17 11:03+0000\n"
 "Last-Translator: Gatis Kalniņš <>, 2014\n"
-"Language-Team: Latvian (Latvia) (http://app.transifex.com/gapan/salix/language/lv_LV/)\n"
+"Language-Team: Latvian (Latvia) (http://app.transifex.com/gapan/salix/"
+"language/lv_LV/)\n"
+"Language: lv_LV\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Language: lv_LV\n"
-"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n != 0 ? 1 : 2);\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n != 0 ? 1 : "
+"2);\n"
 
-#: src/gtkman.ui:39
-msgid "Manual page viewer"
-msgstr "Rokasgrāmatu pārlūks"
+#: src/gtkman.ui:415 gtkman.desktop.in.h:2
+msgid "A simple GTK+3 manual page viewer"
+msgstr "Vienkāršs GTK+3 rokasgrāmatu pārlūks"
 
-#: src/gtkman.ui:57
-msgid "_File"
-msgstr "_Fails"
+#: src/gtkman.ui:187
+msgid "About"
+msgstr "Par"
 
-#: src/gtkman.ui:67
-msgid "New"
-msgstr ""
+#: src/gtkman:847 src/gtkman:897
+msgid "Any"
+msgstr "Jebkura"
 
-#: src/gtkman.ui:78 src/gtkman.ui:212
-msgid "Index"
-msgstr "Struktūra"
+#: src/gtkman.ui:212 src/gtkman.ui:213
+msgid "Back"
+msgstr "Atpakaļ"
 
-#: src/gtkman.ui:94
-msgid "Quit"
-msgstr "Iziet"
+#: src/gtkman:850 src/gtkman:900
+msgid "C library functions (3)"
+msgstr "C bibliotēkas funkcijas (3)"
 
-#: src/gtkman.ui:108
-msgid "_Edit"
-msgstr "_Labot"
+#: src/gtkman.ui:1145 src/gtkman.ui:1315
+msgid "Cancel"
+msgstr "Atcelt"
 
-#: src/gtkman.ui:118 src/gtkman.ui:1410
-msgid "Preferences"
-msgstr "Iestatījumi"
+#: src/gtkman.ui:384
+msgid "Creating manual page index..."
+msgstr "Veido rokasgrāmatu sarakstu..."
 
-#: src/gtkman.ui:131
-msgid "_Search"
-msgstr "Meklēt"
+#: src/gtkman:851 src/gtkman:902
+msgid "Devices and special files (4)"
+msgstr "Ierīces un speciālie faili (4)"
 
-#: src/gtkman.ui:141 src/gtkman.ui:1088 src/gtkman.ui:1125
+#: src/gtkman:278
+msgid "ERROR: Couldn't build index."
+msgstr "KĻŪDA: neizdevās izveidot sarakstu."
+
+#: src/gtkman:294 src/gtkman:344
+msgid "ERROR: man command not found."
+msgstr "KĻŪDA: komanda man nav atrasta."
+
+#: src/gtkman:853 src/gtkman:904
+msgid "File formats and conventions (5)"
+msgstr "Failu formāti un konvencijas (5)"
+
+#: src/gtkman.ui:1413
+msgid "Filter:"
+msgstr "Filtrs:"
+
+#: src/gtkman.ui:141 src/gtkman.ui:1122 src/gtkman.ui:1159
 msgid "Find"
 msgstr "Meklēt"
 
 #: src/gtkman.ui:152
 msgid "Find Next"
-msgstr ""
+msgstr "Meklēt nākamo"
 
 #: src/gtkman.ui:163
 msgid "Find Previous"
-msgstr ""
+msgstr "Meklēt iepriekšējo"
+
+#: src/gtkman.ui:1196
+msgid "Find what:"
+msgstr "Meklēt:"
+
+#: src/gtkman.ui:228 src/gtkman.ui:229
+msgid "Forward"
+msgstr "Uz priekšu"
+
+#: gtkman.desktop.in.h:1
+msgid "GTKMan Manual Page Viewer"
+msgstr "Rokasgrāmatu pārlūks GTKMan"
+
+#: src/gtkman:854 src/gtkman:905
+msgid "Games et al. (6)"
+msgstr "Spēles un tml. (6)"
+
+#: src/gtkman.ui:78 src/gtkman.ui:244
+msgid "Index"
+msgstr "Saraksts"
+
+#: src/gtkman:858 src/gtkman:909
+msgid "Kernel routines (9)"
+msgstr "Kodola funkcijas (9)"
+
+#: src/gtkman.ui:1569
+msgid "Manpage width (in characters):"
+msgstr "Rokasgrāmatas lapas platums (rakstzīmēs):"
+
+#: src/gtkman.ui:1292
+msgid "Manual page index"
+msgstr "Rokasgrāmatu saraksts"
+
+#: src/gtkman.ui:39
+msgid "Manual page viewer"
+msgstr "Rokasgrāmatu pārlūks"
+
+#: src/gtkman.ui:276
+msgid "Manual page:"
+msgstr "Rokasgrāmata:"
+
+#: src/gtkman.ui:1259
+msgid "Match case"
+msgstr "Reģistra sakritība"
+
+#: src/gtkman:855 src/gtkman:906
+msgid "Miscellanea (7)"
+msgstr "Dažādi (7)"
+
+#: src/gtkman.ui:67
+msgid "New"
+msgstr "Jauns"
+
+#: src/gtkman:346
+#, python-format
+msgid "No manual page found for \"%(name)s\""
+msgstr "Nav atrasta neviena rokasgrāmata ar atbilstību \"%(name)s\""
+
+#: src/gtkman:173
+msgid "OPTIONS:"
+msgstr "OPCIJAS:"
+
+#: src/gtkman.ui:1331
+msgid "Open"
+msgstr "Atvērt"
+
+#: src/gtkman.ui:118 src/gtkman.ui:1498
+msgid "Preferences"
+msgstr "Iestatījumi"
+
+#: src/gtkman.ui:94
+msgid "Quit"
+msgstr "Iziet"
+
+#: src/gtkman.ui:309 src/gtkman.ui:1370
+msgid "Section:"
+msgstr "Sadaļa:"
+
+#: src/gtkman:857 src/gtkman:908
+msgid "System administration tools and daemons (8)"
+msgstr "Sistēmas administrēšanas rīki un demoni (8)"
+
+#: src/gtkman:849 src/gtkman:899
+msgid "System calls (2)"
+msgstr "Sistēmas izsaukumi (2)"
+
+#: src/gtkman:860 src/gtkman:911
+msgid "Tcl/Tk commands (n)"
+msgstr "Tcl/Tk komandas (n)"
+
+#: src/gtkman.ui:1230
+msgid "Text not found"
+msgstr "Teksts nav atrasts"
+
+#: src/gtkman:170
+msgid "USAGE:"
+msgstr "PIELIETOJUMS:"
+
+#: src/gtkman:848 src/gtkman:898
+msgid "User commands (1)"
+msgstr "Lietotāja komandas (1)"
+
+#: src/gtkman:171
+msgid "[OPTIONS] [[section] manpage]"
+msgstr "[OPCIJAS] [[sadaļa] rokasgrāmata]"
+
+#: src/gtkman.ui:108
+msgid "_Edit"
+msgstr "_Labot"
+
+#: src/gtkman.ui:57
+msgid "_File"
+msgstr "_Fails"
 
 #: src/gtkman.ui:177
 msgid "_Help"
 msgstr "_Palīdzība"
 
-#: src/gtkman.ui:187
-msgid "About"
-msgstr ""
+#: src/gtkman.ui:131
+msgid "_Search"
+msgstr "_Meklēt"
 
-#: src/gtkman.ui:244
-msgid "Manual page:"
-msgstr "Rokasgrāmata:"
-
-#: src/gtkman.ui:277 src/gtkman.ui:1323
-msgid "Section:"
-msgstr "Sadaļa:"
-
-#: src/gtkman.ui:350
-msgid "Creating manual page index..."
-msgstr "Veido rokasgrāmatu sarakstu..."
-
-#: src/gtkman.ui:381 gtkman.desktop.in.h:2
-msgid "A simple GTK+3 manual page viewer"
-msgstr ""
-
-#: src/gtkman.ui:1059
-msgid "translator-credits"
-msgstr "tulks"
-
-#: src/gtkman.ui:1111 src/gtkman.ui:1268
-msgid "Cancel"
-msgstr "Atcelt"
-
-#: src/gtkman.ui:1162
-msgid "Find what:"
-msgstr "Meklēt:"
-
-#: src/gtkman.ui:1212
-msgid "Match case"
-msgstr "Reģistra sakritība"
-
-#: src/gtkman.ui:1245
-msgid "Manual page index"
-msgstr "Rokasgrāmatu saraksts"
-
-#: src/gtkman.ui:1284
-msgid "Open"
-msgstr "Atvērt"
-
-#: src/gtkman.ui:1481
-msgid "Manpage width (in characters):"
-msgstr ""
-
-#: src/gtkman:104
-msgid "ERROR: Couldn't build index."
-msgstr ""
-
-#: src/gtkman:116
-msgid "ERROR: man command not found."
-msgstr ""
-
-#: src/gtkman:167
-#, python-format
-msgid "No manual page found for \"%(name)s\""
-msgstr "Nav atrasta neviena rokasgrāmata ar atbilstību \"%(name)s\""
-
-#: src/gtkman:215
-msgid "USAGE:"
-msgstr "PIELIETOJUMS:"
-
-#: src/gtkman:216
-msgid "[OPTIONS] [[section] manpage]"
-msgstr "[OPTIONS] [[section] manpage]"
-
-#: src/gtkman:218
-msgid "OPTIONS:"
-msgstr "OPCIJAS:"
-
-#: src/gtkman:219
+#: src/gtkman:174
 msgid "this help message"
 msgstr "šis palīdzības paziņojums"
 
-#: src/gtkman:500 src/gtkman:545
-msgid "Any"
-msgstr "Jebkura"
-
-#: src/gtkman:501 src/gtkman:546
-msgid "User commands (1)"
-msgstr "Lietotāja komandas (1)"
-
-#: src/gtkman:502 src/gtkman:547
-msgid "System calls (2)"
-msgstr "Sistsēmas izsaukumi (2)"
-
-#: src/gtkman:503 src/gtkman:548
-msgid "C library functions (3)"
-msgstr "C bibliotēkas funkcijas (3)"
-
-#: src/gtkman:504 src/gtkman:550
-msgid "Devices and special files (4)"
-msgstr "Ierīces un speciālie faili (4)"
-
-#: src/gtkman:506 src/gtkman:552
-msgid "File formats and conventions (5)"
-msgstr "Failu formāti un konvencijas (5)"
-
-#: src/gtkman:507 src/gtkman:553
-msgid "Games et al. (6)"
-msgstr "Spēles un tml. (6)"
-
-#: src/gtkman:508 src/gtkman:554
-msgid "Miscellanea (7)"
-msgstr "Dažādi (7)"
-
-#: src/gtkman:510 src/gtkman:556
-msgid "System administration tools and daemons (8)"
-msgstr "Sistēmas administrēšanas rīki un demoni (8)"
-
-#: gtkman.desktop.in.h:1
-msgid "GTKMan Manual Page Viewer"
-msgstr "Rokasgrāmatu pārlūks GTKMan"
+#: src/gtkman.ui:1093
+msgid "translator-credits"
+msgstr ""
