@@ -172,7 +172,7 @@ msgid "File formats and conventions (5)"
 msgstr "ファイル形式・規則 (5)"
 
 #: src/gtkman:507 src/gtkman:553
-msgid "Games et. al (6)"
+msgid "Games et al. (6)"
 msgstr "ゲームなど (6)"
 
 #: src/gtkman:508 src/gtkman:554

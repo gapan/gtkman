@@ -169,7 +169,7 @@ msgid "File formats and conventions (5)"
 msgstr "文件格式与规范（5）"
 
 #: src/gtkman:507 src/gtkman:553
-msgid "Games et. al (6)"
+msgid "Games et al. (6)"
 msgstr "游戏及其他功能（6）"
 
 #: src/gtkman:508 src/gtkman:554

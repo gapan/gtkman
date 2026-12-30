@@ -68,7 +68,7 @@ msgid "GTKMan Manual Page Viewer"
 msgstr "GTKMan Manual visare"
 
 #: src/gtkman:500 src/gtkman:546
-msgid "Games et. al (6)"
+msgid "Games et al. (6)"
 msgstr "Spel (6)"
 
 #: src/gtkman.glade:1337

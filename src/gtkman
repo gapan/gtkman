@@ -555,7 +555,7 @@ class GTKMan:
         self.liststore_section.append([4, _('Devices and special files (4)')])
         self.liststore_section.append(
             [5, _('File formats and conventions (5)')])
-        self.liststore_section.append([6, _('Games et. al (6)')])
+        self.liststore_section.append([6, _('Games et al. (6)')])
         self.liststore_section.append([7, _('Miscellanea (7)')])
         self.liststore_section.append(
             [8, _('System administration tools and daemons (8)')])
@@ -604,7 +604,7 @@ class GTKMan:
             [4, _('Devices and special files (4)')])
         self.liststore_index_section.append(
             [5, _('File formats and conventions (5)')])
-        self.liststore_index_section.append([6, _('Games et. al (6)')])
+        self.liststore_index_section.append([6, _('Games et al. (6)')])
         self.liststore_index_section.append([7, _('Miscellanea (7)')])
         self.liststore_index_section.append(
             [8, _('System administration tools and daemons (8)')])

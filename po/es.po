@@ -171,7 +171,7 @@ msgid "File formats and conventions (5)"
 msgstr "Convenciones y formatos de archivo (5)"
 
 #: src/gtkman:507 src/gtkman:553
-msgid "Games et. al (6)"
+msgid "Games et al. (6)"
 msgstr "Juegos y otros (6)"
 
 #: src/gtkman:508 src/gtkman:554
