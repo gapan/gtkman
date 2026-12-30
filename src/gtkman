@@ -191,8 +191,12 @@ class GTKMan:
             cmd1 = ['man', '--', str(section), page]
         # Pipe the output of the man command through "col -b" to remove
         # all formatting characters
-        p1 = subprocess.Popen(cmd1, shell=False, close_fds=True,
-                              stdout=subprocess.PIPE, stderr=DEVNULL)
+        try:
+            p1 = subprocess.Popen(cmd1, shell=False, close_fds=True,
+                                  stdout=subprocess.PIPE, stderr=DEVNULL)
+        except FileNotFoundError:
+            DEVNULL.close()
+            return _("ERROR: man command not found.")
         cmd2 = ['col', '-b']
         p2 = subprocess.Popen(cmd2, stdin=p1.stdout,
                               stdout=subprocess.PIPE, stderr=DEVNULL)
