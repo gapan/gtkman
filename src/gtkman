@@ -242,6 +242,13 @@ class GTKMan:
     def on_gtkman_configure_event(self, widget, data=None):
         self.win_width, self.win_height = self.window.get_size()
 
+    def reload_config(self):
+        # Another window may have changed the file since it was last read
+        try:
+            self.config.read(self.config_file)
+        except (configparser.Error, ValueError):
+            pass
+
     def save_config(self):
         # Failing to save should never prevent quitting or closing a dialog
         try:
@@ -252,6 +259,7 @@ class GTKMan:
             print(e, file=sys.stderr)
 
     def gtk_main_quit(self, widget, data=None):
+        self.reload_config()
         # The size is 0 if no configure event was ever received
         if self.win_width > 0 and self.win_height > 0:
             try:
@@ -471,6 +479,7 @@ class GTKMan:
     def on_button_prefs_ok_clicked(self, widget):
         man_width = int(self.spinbutton_width.get_value())
         os.environ['MANWIDTH'] = str(man_width)
+        self.reload_config()
         try:
             self.config.add_section('man')
         except configparser.DuplicateSectionError:
