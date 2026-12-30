@@ -11,7 +11,7 @@ followed by:
 
 as root.
 
-You cat set PREFIX and PACKAGE_LOCALE_DIR environment variables in
+You can set PREFIX and PACKAGE_LOCALE_DIR environment variables in
 a similar manner when running "make install" to specify the general
 prefix and localization files locations respectively. Default values for
 these are:
