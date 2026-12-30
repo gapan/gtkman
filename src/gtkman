@@ -27,7 +27,11 @@ if package_locale_dir == '_not_set_':
 # Internationalization
 import locale
 import gettext
-locale.setlocale(locale.LC_ALL, '')
+try:
+    locale.setlocale(locale.LC_ALL, '')
+except locale.Error as e:
+    # The requested locale is not available, continue with the default one
+    print(e, file=sys.stderr)
 locale.bindtextdomain("gtkman", package_locale_dir)
 gettext.bindtextdomain("gtkman", package_locale_dir)
 gettext.textdomain("gtkman")
