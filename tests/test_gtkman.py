@@ -309,8 +309,6 @@ class OpenPageTest(GTKManTestCase):
     def test_encoding(self):
         app = self.create_app()
         self.add_command('man', "#!/bin/sh\nprintf 'caf\\351'\n")
-        # The real one depends on the available locales
-        self.add_command('col', '#!/bin/sh\ncat\n')
         for encoding, text in (('ISO-8859-1', 'caf\xe9'),
                                ('UTF-8', 'caf\ufffd')):
             with self.subTest(encoding=encoding), mock.patch.object(
@@ -369,12 +367,70 @@ class OpenPageTest(GTKManTestCase):
         self.assertEqual(popen.call_args[0][0], [sys.executable, SCRIPT])
 
 
+class FormattingTest(GTKManTestCase):
+
+    def check(self, output, text, *spans):
+        with self.subTest(output=output):
+            self.assertEqual(
+                gtkman.parse_formatting(output), (text, list(spans)))
+
+    def test_plain(self):
+        self.check('', '')
+        self.check('a [1m b_\n\tc', 'a [1m b_\n\tc')
+
+    def test_escape_sequences(self):
+        self.check('\x1b[1mNAME\x1b[0m x', 'NAME x', ('bold', 0, 4))
+        self.check('a \x1b[4mb\x1b[24m \x1b[3mc\x1b[23m', 'a b c',
+                   ('underline', 2, 3), ('italic', 4, 5))
+        self.check('\x1b[1ma\x1b[4mb\x1b[22mc\x1b[md', 'abcd',
+                   ('bold', 0, 2), ('underline', 1, 3))
+        self.check('\x1b[1;4mab\x1b[0m', 'ab',
+                   ('bold', 0, 2), ('underline', 0, 2))
+        # Not turned off
+        self.check('a\x1b[1mb', 'ab', ('bold', 1, 2))
+        # Nothing between them
+        self.check('\x1b[1m\x1b[0ma', 'a')
+
+    def test_other_sequences_are_removed(self):
+        self.check('\x1b[38;5;1mred\x1b[0m\x1b[2K', 'red')
+        self.check('\x1b]8;;man:ls(1)\x1b\\ls\x1b]8;;\x07', 'ls')
+        self.check('a\x1b7b\x0c\x08c\x1b', 'abc')
+
+    def test_overstrike(self):
+        self.check('N\bNA\bA x', 'NA x', ('bold', 0, 2))
+        self.check('_\ba_\bb', 'ab', ('underline', 0, 2))
+        self.check('_\ba\ba', 'a', ('bold', 0, 1), ('underline', 0, 1))
+        self.check('_\b_', '_', ('bold', 0, 1))
+        self.check('+\bo', 'o')
+
+    def test_shown_in_window(self):
+        self.add_command('man', """#!/bin/sh
+[ "$MAN_KEEP_FORMATTING" = 1 ] || exit 1
+printf '\\303\\251 \\033[1mbold\\033[0m \\033[4mline\\033[0m'
+""")
+        app = self.create_app()
+        with mock.patch.object(gtkman.locale, 'getpreferredencoding',
+                               return_value='UTF-8'):
+            app.open_page(1, 'page')
+        self.assertEqual(self.text(app), '\xe9 bold line')
+
+        def tagged(name):
+            tag = app.textbuffer_manpage.get_tag_table().lookup(name)
+            return ''.join(
+                char for i, char in enumerate(self.text(app))
+                if app.textbuffer_manpage.get_iter_at_offset(i).has_tag(tag))
+
+        self.assertEqual(tagged('Mono'), '\xe9 bold line')
+        self.assertEqual(tagged('Bold'), 'bold')
+        self.assertEqual(tagged('Underline'), 'line')
+
+
 class FindTest(GTKManTestCase):
 
     def setUp(self):
         super().setUp()
         self.app = self.create_app()
-        self.app.textbuffer_set_mono_text('foo bar Foo baz bar foo')
+        self.app.textbuffer_set_manpage('foo bar Foo baz bar foo')
         self.app.on_menuitem_find_activate(None)
 
     def find(self, text):
@@ -441,7 +497,7 @@ class FindTest(GTKManTestCase):
         self.assertFalse(self.app.menuitem_findprev.get_sensitive())
 
     def test_not_found_without_page(self):
-        self.app.textbuffer_set_mono_text('')
+        self.app.textbuffer_set_manpage('')
         self.find('foo')
         self.assertNotFoundShown(True)
 

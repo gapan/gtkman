@@ -8,6 +8,7 @@ from gi.repository import Gdk
 from gi.repository import GLib
 from gi.repository import Pango
 import os
+import re
 import sys
 import configparser
 import threading
@@ -48,6 +49,82 @@ def threaded(f):
         t = threading.Thread(target=f, args=args)
         t.start()
     return wrapper
+
+
+# Everything in the output of man that is not plain text
+FORMATTING = re.compile(
+    # Escape sequences that set the style of the text that follows
+    '\x1b\\[(?P<style>[0-9;:]*)m'
+    # Overstruck characters: "a\ba" is a bold "a", "_\ba" an underlined "a"
+    '|(?P<overstrike>[^\x00-\x1f](?:\x08[^\x00-\x1f])+)'
+    # Other escape sequences, including hyperlinks
+    '|\x1b\\[[0-?]*[ -/]*[@-~]'
+    '|\x1b\\][^\x07\x1b]*(?:\x07|\x1b\\\\)'
+    '|\x1b[^\\[\\]]'
+    # Any other control character, except for tabs and newlines
+    '|[\x00-\x08\x0b-\x1f\x7f]')
+
+STYLE_ON = {'1': 'bold', '3': 'italic', '4': 'underline'}
+STYLE_OFF = {'22': 'bold', '23': 'italic', '24': 'underline'}
+
+
+def parse_formatting(output):
+    """Return the plain text of the output of man and a list of the styles
+    used in it, as (style, start, end)."""
+    parts = []
+    length = 0
+    spans = []
+    # The position in spans of the last one of each style
+    last_span = {}
+    # The start of each style that is currently on
+    active = {}
+
+    def add_text(text):
+        nonlocal length
+        parts.append(text)
+        length += len(text)
+
+    def add_span(style, start, end):
+        if start == end:
+            return
+        # Overstruck characters are formatted one by one, so join them
+        last = last_span.get(style)
+        if last is not None and spans[last][2] == start:
+            spans[last] = (style, spans[last][1], end)
+        else:
+            last_span[style] = len(spans)
+            spans.append((style, start, end))
+
+    def stop(styles):
+        for style in styles:
+            if style in active:
+                add_span(style, active.pop(style), length)
+
+    position = 0
+    for match in FORMATTING.finditer(output):
+        add_text(output[position:match.start()])
+        position = match.end()
+        if match.group('style') is not None:
+            for code in match.group('style').split(';'):
+                if code in ('', '0'):
+                    stop(list(active))
+                elif code in STYLE_ON:
+                    active.setdefault(STYLE_ON[code], length)
+                elif code in STYLE_OFF:
+                    stop([STYLE_OFF[code]])
+                elif code in ('38', '48'):
+                    # The rest of the codes specify a color
+                    break
+        elif match.group('overstrike') is not None:
+            chars = match.group('overstrike').split('\b')
+            add_text(chars[-1])
+            if chars[-1] in chars[:-1]:
+                add_span('bold', length - 1, length)
+            if '_' in chars[:-1] and chars[-1] != '_':
+                add_span('underline', length - 1, length)
+    add_text(output[position:])
+    stop(list(active))
+    return ''.join(parts), spans
 
 
 def display_help():
@@ -205,34 +282,27 @@ class GTKMan:
             os.environ['MANWIDTH'] = '80'
 
     def manpage(self, section, page):
-        DEVNULL = open('/dev/null', 'w')
+        """Return the output of man, including any formatting"""
         # Use "--", so that names starting with "-" are not taken as options
         if section == 0:
-            cmd1 = ['man', '--', page]
+            cmd = ['man', '--', page]
         elif section == SECTION_N:
-            cmd1 = ['man', '--', 'n', page]
+            cmd = ['man', '--', 'n', page]
         else:
-            cmd1 = ['man', '--', str(section), page]
-        # Pipe the output of the man command through "col -b" to remove
-        # all formatting characters
+            cmd = ['man', '--', str(section), page]
+        # man-db removes all formatting if the output is not a terminal,
+        # unless this is set
+        env = dict(os.environ, MAN_KEEP_FORMATTING='1')
         try:
-            p1 = subprocess.Popen(cmd1, shell=False, close_fds=True,
-                                  stdout=subprocess.PIPE, stderr=DEVNULL)
+            process = subprocess.run(cmd, env=env, stdout=subprocess.PIPE,
+                                     stderr=subprocess.DEVNULL)
         except FileNotFoundError:
-            DEVNULL.close()
             return _("ERROR: man command not found.")
-        cmd2 = ['col', '-b']
-        p2 = subprocess.Popen(cmd2, stdin=p1.stdout,
-                              stdout=subprocess.PIPE, stderr=DEVNULL)
-        p1.stdout.close()
+        if process.returncode != 0:
+            return _('No manual page found for "%(name)s"') % {'name': page}
         # The output is in the encoding of the locale, not always in UTF-8
-        output = p2.communicate()[0].decode(
+        return process.stdout.decode(
             locale.getpreferredencoding(False), errors='replace')
-        status = p1.wait()
-        if status != 0:
-            output = _('No manual page found for "%(name)s"') % {'name': page}
-        DEVNULL.close()
-        return output
 
     def manpage_stripchars(self, manpage):
         return manpage.lstrip(' ').partition(' ')[0].partition(';')[0].partition('|')[0].partition('&')[0]
@@ -243,12 +313,18 @@ class GTKMan:
             manpage = self.manpage_stripchars(searchstr)
             section = self.combobox_section.get_active()
             output = self.manpage(section, manpage)
-            self.textbuffer_set_mono_text(output)
+            self.textbuffer_set_manpage(output)
 
-    def textbuffer_set_mono_text(self, text):
-            self.textbuffer_manpage.set_text(text)
-            start, end = self.textbuffer_manpage.get_bounds()
-            self.textbuffer_manpage.apply_tag(self.tag_mono, start, end)
+    def textbuffer_set_manpage(self, output):
+        text, spans = parse_formatting(output)
+        textbuffer = self.textbuffer_manpage
+        textbuffer.set_text(text)
+        start, end = textbuffer.get_bounds()
+        textbuffer.apply_tag(self.tag_mono, start, end)
+        for style, start, end in spans:
+            textbuffer.apply_tag(self.style_tags[style],
+                                 textbuffer.get_iter_at_offset(start),
+                                 textbuffer.get_iter_at_offset(end))
 
     def on_entry_search_activate(self, widget):
         self.menuitem_findnext.set_sensitive(False)
@@ -565,7 +641,7 @@ class GTKMan:
         self.combobox_section.set_active(section)
         self.combobox_section.handler_unblock_by_func(
             self.on_combobox_section_changed)
-        self.textbuffer_set_mono_text(output)
+        self.textbuffer_set_manpage(output)
         self.entry_search.set_text(manpage)
 
     def __init__(self):
@@ -684,6 +760,15 @@ class GTKMan:
         # to be applied every time the textview is updated.
         self.tag_mono = self.textbuffer_manpage.create_tag("Mono",
                 font_desc=Pango.FontDescription('monospace'))
+        # Tags for the formatting of the man page. They need to be created
+        # after the monospace one, so that they take priority over it.
+        self.style_tags = {
+            'bold': self.textbuffer_manpage.create_tag(
+                "Bold", weight=Pango.Weight.BOLD),
+            'italic': self.textbuffer_manpage.create_tag(
+                "Italic", style=Pango.Style.ITALIC),
+            'underline': self.textbuffer_manpage.create_tag(
+                "Underline", underline=Pango.Underline.SINGLE)}
 
         builder.connect_signals(self)
 
