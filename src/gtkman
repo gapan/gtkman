@@ -110,10 +110,9 @@ class GTKMan:
                         if j.startswith('man') and os.path.isdir(path):
                             for directory, dirnames, filenames in os.walk(path):
                                 for f in filenames:
-                                    if f.lower().endswith('.gz') \
-                                            or f.lower().endswith('.xz') \
-                                            or f.lower().endswith('.bz2') \
-                                            or f.lower().endswith('.z'):
+                                    if f.lower().endswith(
+                                            ('.gz', '.xz', '.bz2', '.z',
+                                             '.zst', '.lz', '.lzma')):
                                         name_section = f.rpartition('.')[0]
                                     else:
                                         name_section = f
